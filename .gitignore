@@ -1,0 +1,17 @@
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+
+# Configurações pessoais do VS Code
+.vscode/
+
+# Dependências
+node_modules/
+
+# Arquivos com informações privadas
+.env
+.env.local
+
+# Arquivos temporários
+*.log
