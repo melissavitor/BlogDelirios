@@ -1,0 +1,883 @@
+
+/* =====================================================
+   BLOG DELÍRIOS - ESTILOS GLOBAIS
+   ===================================================== */
+
+
+/* 1. VARIÁVEIS GLOBAIS */
+
+:root {
+    --color-ink: #261d20;
+    --color-purple: #64299a;
+    --color-purple-dark: #512080;
+    --color-pink: #f58bd0;
+    --color-pink-soft: #f9e8f2;
+    --color-cream: #faf7f4;
+    --color-paper: #fffdfb;
+    --color-line: #eadde5;
+
+    --font-display: "DM Serif Display", Georgia, serif;
+    --font-body: "DM Sans", Arial, sans-serif;
+    --font-hand: "Patrick Hand", cursive;
+
+    --container-width: 1240px;
+    --page-gutter: 36px;
+
+    --radius-pill: 999px;
+
+    --shadow-soft: 0 18px 45px rgba(45, 25, 40, 0.12);
+}
+
+
+/* 2. RESET E CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+
+    background:
+        radial-gradient(
+            ellipse at 8% 8%,
+            rgba(248, 218, 237, 0.72),
+            transparent 34rem
+        ),
+        var(--color-cream);
+
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.container {
+    width: min(
+        var(--container-width),
+        calc(100% - var(--page-gutter) * 2)
+    );
+
+    margin-inline: auto;
+}
+
+
+/* 3. CABEÇALHO */
+
+.topbar {
+    position: relative;
+    z-index: 10;
+
+    background: rgba(250, 247, 244, 0.78);
+}
+
+.topbar__content {
+    min-height: 93px;
+
+    display: grid;
+
+    grid-template-columns: 190px 1fr 150px;
+
+    align-items: center;
+    gap: 24px;
+
+    border-bottom: 1px solid var(--color-line);
+}
+
+
+/* LOGO */
+
+.brand {
+    display: inline-flex;
+
+    width: fit-content;
+
+    flex-direction: column;
+    align-items: center;
+
+    color: var(--color-purple);
+    line-height: 1;
+}
+
+.brand__name {
+    font-family: var(--font-display);
+    font-size: 31px;
+    letter-spacing: -1.5px;
+}
+
+.brand__byline {
+    margin-top: 5px;
+
+    color: #a64a72;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* MENU DE NAVEGAÇÃO */
+
+.navigation {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(12px, 1.55vw, 25px);
+}
+
+.navigation a {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+
+    transition: color 180ms ease;
+}
+
+.navigation a:hover {
+    color: var(--color-purple);
+}
+
+.navigation__donate::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+
+    background: var(--color-pink);
+    vertical-align: 1px;
+}
+
+
+/* 4. BOTÕES */
+
+.button {
+    display: inline-flex;
+
+    min-height: 46px;
+
+    padding: 0 25px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: var(--radius-pill);
+
+    background: var(--color-purple);
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.button:hover {
+    background: var(--color-purple-dark);
+    transform: translateY(-2px);
+}
+
+.button--header {
+    justify-self: end;
+    min-width: 124px;
+}
+
+
+/* MENU MOBILE */
+
+.menu-toggle,
+.menu-button {
+    display: none;
+}
+
+
+/* 5. SEÇÃO PRINCIPAL - HERO */
+
+.hero {
+    padding-top: 7px;
+    padding-bottom: 80px;
+}
+
+
+/* FRASE DECORATIVA */
+
+.hero__handwritten {
+    margin: 0 0 5px 24%;
+
+    color: var(--color-purple);
+
+    font-family: var(--font-hand);
+    font-size: clamp(24px, 2.3vw, 32px);
+    font-weight: 700;
+
+    transform: rotate(-2deg);
+}
+
+
+/* ORGANIZAÇÃO DO CONTEÚDO */
+
+.hero__content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(320px, 0.95fr)
+        minmax(420px, 1.05fr);
+
+    align-items: center;
+
+    gap: clamp(35px, 5vw, 75px);
+}
+
+
+/* TEXTO PRINCIPAL */
+
+.hero__text {
+    padding-top: 3px;
+}
+
+
+/* ETIQUETA */
+
+.eyebrow {
+    display: inline-flex;
+
+    min-height: 32px;
+
+    padding: 6px 14px;
+
+    align-items: center;
+
+    border: 1px solid #ead1e4;
+    border-radius: var(--radius-pill);
+
+    background: rgba(255, 253, 251, 0.72);
+
+    color: var(--color-purple);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+
+/* TÍTULO */
+
+.hero h1 {
+    margin-top: 17px;
+
+    font-family: var(--font-display);
+    font-size: clamp(58px, 7.1vw, 88px);
+    font-weight: 400;
+
+    letter-spacing: -0.055em;
+    line-height: 0.88;
+}
+
+.hero h1 em {
+    color: var(--color-purple);
+    font-weight: 400;
+}
+
+
+/* DESCRIÇÃO */
+
+.hero__description {
+    max-width: 390px;
+
+    margin: 25px 0 22px;
+
+    color: #655a5e;
+    font-size: 15px;
+}
+
+
+/* 6. ÁREA DA IMAGEM */
+
+.hero-art {
+    position: relative;
+
+    min-height: 390px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* CONTORNO AZUL */
+
+.hero-art__outline {
+    position: absolute;
+
+    top: 12%;
+    left: 9%;
+
+    width: 78%;
+    height: 88%;
+
+    border: 2px solid #00c4df;
+
+    border-radius: 36px 12px 0 0;
+
+    transform: rotate(2deg);
+}
+
+
+/* IMAGEM PRINCIPAL */
+
+.hero-art__photo-placeholder {
+    position: relative;
+    z-index: 1;
+
+    width: 78%;
+    min-height: 340px;
+
+    margin-left: 8%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 30px 30px 0 0;
+
+    background:
+        radial-gradient(
+            circle at 68% 28%,
+            rgba(255,255,255,.14),
+            transparent 15%
+        ),
+        linear-gradient(
+            145deg,
+            #17201e,
+            #293a35 55%,
+            #111817
+        );
+
+    box-shadow: var(--shadow-soft);
+}
+
+.placeholder-label {
+    max-width: 170px;
+
+    padding: 10px 15px;
+
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 5px;
+
+    color: rgba(255,255,255,.8);
+
+    font-size: 11px;
+    text-align: center;
+}
+
+.placeholder-flower {
+    position: absolute;
+
+    top: 18%;
+    right: 17%;
+
+    color: #e9e4d6;
+    font-size: 100px;
+
+    opacity: .65;
+}
+
+
+/* CARTÃO DECORATIVO */
+
+.hero-art__paper {
+    position: absolute;
+    z-index: 2;
+
+    left: 0;
+    top: 28%;
+
+    width: 125px;
+    height: 175px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background: var(--color-paper);
+
+    box-shadow: var(--shadow-soft);
+
+    transform: rotate(-6deg);
+}
+
+.hero-art__paper span {
+    color: #c58b53;
+    font-size: 48px;
+}
+
+.hero-art__paper small {
+    color: #71636a;
+
+    font-size: 9px;
+    letter-spacing: .12em;
+
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+/* SELO ROSA */
+
+.hero-art__seal {
+    position: absolute;
+    z-index: 3;
+
+    top: 24%;
+    left: 17%;
+
+    width: 92px;
+    height: 92px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--color-pink);
+    color: var(--color-purple);
+
+    transform: rotate(-12deg);
+}
+
+.hero-art__seal span {
+    font-size: 25px;
+}
+
+.hero-art__seal small {
+    margin-top: 4px;
+
+    font-size: 7px;
+    letter-spacing: .1em;
+}
+
+
+/* 7. SEÇÕES E GRID */
+
+.content-section {
+    padding-top: 65px;
+    padding-bottom: 85px;
+
+    border-top: 1px solid var(--color-line);
+}
+
+.section-kicker {
+    color: var(--color-purple);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.content-section h2 {
+    margin: 8px 0 28px;
+
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+}
+
+
+/* GRID DE CARDS */
+
+.content-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* CARDS */
+
+.content-card {
+    min-height: 170px;
+
+    padding: 25px;
+
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+
+    background: var(--color-paper);
+}
+
+.content-card h3 {
+    margin-bottom: 9px;
+
+    color: var(--color-purple);
+
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.content-card p {
+    color: #6e6267;
+    font-size: 13px;
+}
+
+
+/* 8. RODAPÉ */
+
+.footer {
+    padding: 55px 0 18px;
+
+    background: #241b27;
+    color: #fff9fc;
+}
+
+
+/* ORGANIZAÇÃO DO RODAPÉ */
+
+.footer__content {
+    display: grid;
+
+    grid-template-columns: 1.2fr 1fr 1fr;
+
+    gap: 35px;
+
+    padding-bottom: 42px;
+}
+
+
+/* LOGO DO RODAPÉ */
+
+.brand--footer {
+    color: #f4c7e4;
+}
+
+.brand--footer .brand__byline {
+    color: #e5a7cc;
+}
+
+
+/* FRASE DO RODAPÉ */
+
+.footer__phrase {
+    margin-top: 18px;
+
+    color: #d7cbd4;
+
+    font-family: var(--font-display);
+    font-size: 21px;
+
+    line-height: 1.25;
+}
+
+
+/* LINKS DO RODAPÉ */
+
+.footer__links {
+    display: grid;
+
+    grid-template-columns: repeat(2, max-content);
+
+    gap: 12px 25px;
+
+    align-content: start;
+}
+
+.footer__links a,
+.footer__contact {
+    color: #e8dfe6;
+    font-size: 12px;
+}
+
+.footer a:hover {
+    color: var(--color-purple);
+}
+
+
+/* CONTATO */
+
+.footer__contact {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.footer__contact a {
+    color: #f4b8df;
+}
+
+
+/* COPYRIGHT */
+
+.footer__bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 17px;
+
+    border-top: 1px solid rgba(255,255,255,.16);
+
+    color: #bcaeba;
+    font-size: 10px;
+}
+
+
+/* 9. RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 980px) {
+
+    :root {
+        --page-gutter: 26px;
+    }
+
+    .topbar__content {
+        grid-template-columns: 150px 1fr auto;
+        gap: 15px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .hero__content {
+        grid-template-columns:
+            minmax(280px, .9fr)
+            minmax(330px, 1.1fr);
+
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 7vw, 72px);
+    }
+
+}
+
+
+/* 10. RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 760px) {
+
+    :root {
+        --page-gutter: 22px;
+    }
+
+    .topbar__content {
+        min-height: 78px;
+
+        grid-template-columns: 1fr auto auto;
+    }
+
+    /* ÍCONE DO MENU */
+
+    .menu-button {
+        width: 34px;
+        height: 34px;
+
+        display: flex;
+
+        flex-direction: column;
+        justify-content: center;
+
+        gap: 5px;
+
+        cursor: pointer;
+    }
+
+    .menu-button span {
+        width: 23px;
+        height: 2px;
+
+        background: var(--color-purple);
+    }
+
+    /* MENU EXPANSÍVEL */
+
+    .navigation {
+        position: absolute;
+
+        top: 78px;
+        left: 0;
+        right: 0;
+
+        display: none;
+
+        padding: 20px var(--page-gutter);
+
+        align-items: stretch;
+        flex-direction: column;
+
+        gap: 16px;
+
+        border-bottom: 1px solid var(--color-line);
+
+        background: var(--color-cream);
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .menu-toggle:checked ~ .navigation {
+        display: flex;
+    }
+
+    .button--header {
+        min-width: auto;
+        min-height: 39px;
+
+        padding-inline: 17px;
+
+        font-size: 9px;
+    }
+
+    /* HERO */
+
+    .hero {
+        padding-top: 18px;
+    }
+
+    .hero__handwritten {
+        margin-left: 12%;
+    }
+
+    .hero__content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 13vw, 78px);
+    }
+
+    .hero-art {
+        min-height: 330px;
+        margin-top: 5px;
+    }
+
+    .hero-art__photo-placeholder {
+        min-height: 290px;
+    }
+
+    /* CARDS */
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* RODAPÉ */
+
+    .footer__content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__contact {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* 11. RESPONSIVIDADE - TELAS PEQUENAS */
+
+@media (max-width: 480px) {
+
+    .brand__name {
+        font-size: 27px;
+    }
+
+    .hero__handwritten {
+        font-size: 25px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: .1em;
+    }
+
+    .hero-art {
+        min-height: 280px;
+    }
+
+    .hero-art__photo-placeholder {
+        min-height: 250px;
+        width: 82%;
+    }
+
+    .hero-art__paper {
+        width: 92px;
+        height: 135px;
+    }
+
+    .hero-art__seal {
+        width: 75px;
+        height: 75px;
+    }
+
+    .footer__content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__contact {
+        grid-column: auto;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+    }
+
+}
