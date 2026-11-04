@@ -23,7 +23,7 @@ Valéria
 - JavaScript — funcionalidades e interações.
 - Git e GitHub — versionamento e colaboração.
 
-## Estrutura do projeto
+## Estrutura atual do projeto
 
 ```text
 BlogDelirios/
@@ -49,12 +49,6 @@ BlogDelirios/
 - Divulgação de projetos sociais.
 - Depoimentos da comunidade.
 - Área de contato e redes sociais.
-
-## Execução local
-
-1. Clone o repositório.
-2. Abra a pasta do projeto no Visual Studio Code.
-3. Abra o arquivo `index.html` com a extensão Live Server.
 
 ## Versionamento
 
