@@ -19,6 +19,10 @@
     <!-- CSS Global -->
     <link rel="stylesheet" href="css/global.css">
 
+    <!-- CSS da Home e dos vídeos -->
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/videos.css">
+
 </head>
 
 <body>
@@ -69,7 +73,7 @@
     <main>
 
         <!-- SEÇÃO INICIAL -->
-        <section class="hero container" id="sobre">
+        <section class="hero container" id="inicio">
 
             <p class="hero__handwritten">
                 um pedaço de mim
@@ -93,13 +97,22 @@
                     </h1>
 
                     <p class="hero__description">
-                        Palavras que acolhem, histórias que aproximam
-                        e encontros que transformam.
+                        A presença digital de Valéria: um espaço dedicado
+                        à poesia, aos livros e aos encontros que transformam
+                        histórias em novos caminhos.
                     </p>
 
-                    <a href="#publicacoes" class="button">
-                        Conheça o projeto
-                    </a>
+                    <div class="hero__actions">
+
+                        <a href="#sobre" class="button">
+                            Conheça o projeto
+                        </a>
+
+                        <a href="#eventos" class="button button--outline">
+                            Próximos eventos
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -142,6 +155,12 @@
 
                     </div>
 
+                    <!-- DESTAQUE: NOVA PUBLICAÇÃO -->
+                    <a class="hero-art__news" href="texto.html?texto=o-avesso-do-silencio">
+                        <small>Nova publicação</small>
+                        <strong>O avesso do silêncio</strong>
+                    </a>
+
                 </div>
 
             </div>
@@ -149,27 +168,60 @@
         </section>
 
 
-        <!-- PUBLICAÇÕES -->
+        <!-- PUBLICAÇÕES: POESIAS E RASCUNHOS (cards montados por js/publicacoes.js) -->
         <section class="content-section container" id="publicacoes">
 
             <p class="section-kicker">
-                Explore
+                Para ler devagar
             </p>
 
-            <h2>Publicações</h2>
+            <h2>Poesias, rascunhos &amp; recitais</h2>
 
-            <div class="content-grid">
+            <p class="section-lead">
+                Um arquivo literário vivo com textos publicados,
+                páginas em processo e poesia em voz alta.
+            </p>
 
-                <article class="content-card">
+            <div class="content-grid" id="lista-textos"></div>
 
-                    <h3>Textos e poesias</h3>
+        </section>
 
-                    <p>
-                        Espaço para apresentar as publicações da autora.
+
+        <!-- RECITAIS (player montado por js/videos.js) -->
+        <section class="content-section container" id="recitais">
+
+            <div class="recitais">
+
+                <div class="recitais__texto">
+
+                    <p class="section-kicker">
+                        Poesia em voz alta
                     </p>
 
-                </article>
+                    <h2>Quando a palavra ganha corpo, o sentir se amplia.</h2>
 
+                    <p class="section-lead">
+                        Assista aos recitais, performances e conversas
+                        sobre o ofício de escrever.
+                    </p>
+
+                    <a href="videos.html" class="button">
+                        Ver todos os vídeos
+                    </a>
+
+                </div>
+
+                <div id="video-destaque"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLACEHOLDERS DE LIVROS E EVENTOS (serão substituídos nas próximas sprints) -->
+        <section class="content-section container">
+
+            <div class="content-grid">
 
                 <article class="content-card" id="livros">
 
@@ -268,6 +320,11 @@
         </div>
 
     </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/dados.js"></script>
+    <script src="js/publicacoes.js"></script>
+    <script src="js/videos.js"></script>
 
 </body>
 

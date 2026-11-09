@@ -1,0 +1,189 @@
+/* =====================================================
+   BLOG DELÍRIOS - PÁGINA DE LEITURA (texto.html)
+   ===================================================== */
+
+.leitura {
+    padding-top: 40px;
+    padding-bottom: 90px;
+}
+
+.leitura__coluna {
+    max-width: 680px;
+
+    margin-inline: auto;
+}
+
+
+/* 1. CABEÇALHO DO TEXTO */
+
+.leitura__topo {
+    padding-bottom: 34px;
+
+    border-bottom: 1px solid var(--color-line);
+}
+
+.leitura__topo h1 {
+    margin: 8px 0 14px;
+
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+}
+
+.leitura__meta {
+    color: #8a7d83;
+
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+
+.leitura__rascunho {
+    margin-top: 18px;
+    padding: 10px 16px;
+
+    display: inline-block;
+
+    border-radius: var(--radius-pill);
+
+    background: var(--color-pink-soft);
+    color: var(--color-purple-dark);
+
+    font-size: 12px;
+}
+
+.leitura__rascunho[hidden] {
+    display: none;
+}
+
+
+/* 2. CORPO DO TEXTO */
+
+.leitura__corpo {
+    padding: 42px 0 20px;
+}
+
+.estrofe {
+    margin-bottom: 34px;
+
+    font-family: var(--font-display);
+    font-size: clamp(21px, 3vw, 26px);
+    line-height: 1.65;
+}
+
+.estrofe:first-child::first-line {
+    color: var(--color-purple);
+}
+
+
+/* 3. NAVEGAÇÃO ENTRE TEXTOS */
+
+.leitura-nav {
+    margin-top: 30px;
+    padding-top: 28px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+
+    border-top: 1px solid var(--color-line);
+}
+
+.leitura-nav__link {
+    max-width: 48%;
+
+    padding: 14px 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+
+    background: var(--color-paper);
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.leitura-nav__link:hover {
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-soft);
+}
+
+.leitura-nav__link[hidden] {
+    display: none;
+}
+
+.leitura-nav__link--proximo {
+    margin-left: auto;
+
+    text-align: right;
+}
+
+.leitura-nav__rotulo {
+    color: var(--color-purple);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.leitura-nav__titulo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+
+/* 4. TEXTO NÃO ENCONTRADO */
+
+.leitura__aviso {
+    max-width: 480px;
+
+    margin: 60px auto;
+
+    text-align: center;
+}
+
+.leitura__aviso h1 {
+    margin-bottom: 10px;
+
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 400;
+}
+
+.leitura__aviso p {
+    margin-bottom: 24px;
+
+    color: #655a5e;
+}
+
+
+/* 5. RESPONSIVIDADE */
+
+@media (max-width: 640px) {
+
+    .leitura {
+        padding-top: 26px;
+    }
+
+    .leitura-nav {
+        flex-direction: column;
+    }
+
+    .leitura-nav__link {
+        max-width: none;
+    }
+
+    .leitura-nav__link--proximo {
+        margin-left: 0;
+    }
+
+}
