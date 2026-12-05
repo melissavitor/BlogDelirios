@@ -1,0 +1,339 @@
+
+/* =========================================
+   PÁGINA EQUIPE - BLOG DÊLÍRIOS
+========================================= */
+
+:root {
+    --equipe-creme: #faf5ed;
+    --equipe-creme-claro: #fffdf9;
+    --equipe-vinho: #54234f;
+    --equipe-roxo: #713b70;
+    --equipe-lilas: #f3e7f1;
+    --equipe-lilas-medio: #c9afc7;
+    --equipe-terracota: #bd4d3e;
+    --equipe-amarelo: #e5bd4e;
+    --equipe-texto: #302536;
+}
+
+/* BASE */
+
+body {
+    background: var(--equipe-creme);
+    color: var(--equipe-texto);
+}
+
+.equipe-hero,
+.equipe-integrantes,
+.equipe-mensagem {
+    width: 100%;
+}
+
+.equipe-hero .container,
+.equipe-integrantes .container,
+.equipe-mensagem .container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.equipe-kicker {
+    display: inline-block;
+    color: var(--equipe-vinho);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+/* APRESENTAÇÃO */
+
+.equipe-hero {
+    padding: 85px 0 75px;
+    overflow: hidden;
+}
+
+.equipe-hero__content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 300px;
+    padding: 55px 65px;
+    background: var(--equipe-terracota);
+    color: var(--equipe-creme-claro);
+}
+
+.equipe-hero__texto {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.equipe-hero .equipe-kicker {
+    color: var(--equipe-amarelo);
+}
+
+.equipe-hero h1 {
+    max-width: 650px;
+    margin: 18px 0;
+    color: var(--equipe-creme-claro);
+    font-family: "DM Serif Display", serif;
+    font-size: clamp(2.7rem, 5vw, 4.3rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.equipe-hero h1 span {
+    color: var(--equipe-amarelo);
+    font-style: italic;
+}
+
+.equipe-hero__texto > p {
+    max-width: 590px;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.equipe-link {
+    display: inline-block;
+    color: var(--equipe-creme-claro);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.equipe-link span {
+    margin-left: 6px;
+}
+
+.equipe-hero__flor {
+    color: var(--equipe-amarelo);
+    font-size: 11rem;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+/* INTEGRANTES */
+
+.equipe-integrantes {
+    padding: 55px 0 100px;
+}
+
+.equipe-section-heading {
+    max-width: 650px;
+    margin-bottom: 42px;
+}
+
+.equipe-section-heading h2 {
+    margin: 12px 0;
+    color: var(--equipe-vinho);
+    font-family: "DM Serif Display", serif;
+    font-size: clamp(2.3rem, 4vw, 3.4rem);
+    font-weight: 400;
+}
+
+.equipe-section-heading > p {
+    max-width: 570px;
+    color: #625466;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* GRADE DE CARTÕES */
+
+.equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.equipe-card {
+    min-width: 0;
+    padding: 14px 14px 25px;
+    background: var(--equipe-creme-claro);
+    box-shadow: 0 12px 35px rgba(75, 42, 68, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.equipe-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(75, 42, 68, 0.12);
+}
+
+/* ESPAÇO PARA FOTOGRAFIAS */
+
+.equipe-card__foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 0.95;
+    border: 1px dashed var(--equipe-lilas-medio);
+    border-radius: 13px;
+    background: #f7eff5;
+    color: var(--equipe-vinho);
+    overflow: hidden;
+}
+
+.equipe-card__flor {
+    color: var(--equipe-lilas-medio);
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.equipe-card__foto-legenda {
+    margin-top: 10px;
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.25rem;
+}
+
+/* INFORMAÇÕES */
+
+.equipe-card__info {
+    padding: 20px 5px 0;
+}
+
+.equipe-card__numero {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--equipe-terracota);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.equipe-card h3 {
+    margin-bottom: 5px;
+    color: var(--equipe-vinho);
+    font-family: "DM Serif Display", serif;
+    font-size: 1.65rem;
+    font-weight: 400;
+}
+
+.equipe-card__cargo {
+    margin-bottom: 15px;
+    color: var(--equipe-terracota);
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.25rem;
+}
+
+.equipe-card__descricao {
+    color: #625466;
+    font-size: 0.93rem;
+    line-height: 1.75;
+}
+
+/* MENSAGEM FINAL */
+
+.equipe-mensagem {
+    padding: 80px 0;
+    background: var(--equipe-lilas);
+    text-align: center;
+}
+
+.equipe-mensagem__content {
+    max-width: 760px;
+}
+
+.equipe-mensagem__flor {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--equipe-terracota);
+    font-size: 3.5rem;
+}
+
+.equipe-mensagem h2 {
+    margin: 16px auto;
+    color: var(--equipe-vinho);
+    font-family: "DM Serif Display", serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.equipe-mensagem__content > p:not(.equipe-kicker) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #625466;
+    line-height: 1.8;
+}
+
+.equipe-botao {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: var(--equipe-vinho);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.equipe-botao:hover {
+    transform: translateY(-3px);
+    background: var(--equipe-terracota);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .equipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equipe-hero__content {
+        padding: 45px;
+    }
+
+    .equipe-hero__flor {
+        font-size: 8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .equipe-hero {
+        padding: 35px 0 45px;
+    }
+
+    .equipe-hero .container,
+    .equipe-integrantes .container,
+    .equipe-mensagem .container {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .equipe-hero__content {
+        min-height: auto;
+        padding: 38px 25px;
+    }
+
+    .equipe-hero__flor {
+        position: absolute;
+        right: 12px;
+        bottom: 10px;
+        font-size: 5rem;
+        opacity: 0.35;
+    }
+
+    .equipe-hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .equipe-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .equipe-card__foto {
+        aspect-ratio: 1 / 0.8;
+    }
+
+    .equipe-integrantes {
+        padding: 35px 0 65px;
+    }
+
+    .equipe-mensagem {
+        padding: 60px 0;
+    }
+}
