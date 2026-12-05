@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -6,20 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Dêlírios por Valéria — literatura, afeto e transformação.">
+    <meta name="description" content="Blog Dêlírios, por Valéria Gomes — literatura para pensar, sentir e transbordar. Um espaço de escrita, expressão, encontros e liberdade.">
 
-    <title>Dêlírios | Por Valéria</title>
+    <title>Blog Dêlírios | Valéria Gomes</title>
 
     <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 
-    <!-- CSS Global -->
+    <!-- CSS -->
     <link rel="stylesheet" href="css/global.css">
-
-    <!-- CSS da Home e dos vídeos -->
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/videos.css">
 
@@ -27,21 +24,81 @@
 
 <body>
 
+    <!-- ILUSTRAÇÕES BOTÂNICAS (SVG reutilizável) -->
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+
+        <defs>
+            <!-- Pétala: contorno + nervura + pintas -->
+            <g id="petala" stroke-width="1.5" stroke-linejoin="round"
+               style="fill:var(--lf,none);fill-opacity:var(--lo,1);stroke:var(--ls,currentColor)">
+                <path d="M100 102C70 82 62 38 100 3c38 35 30 79 0 99z"/>
+                <path d="M100 96V22" fill="none"/>
+                <g style="fill:var(--ls,currentColor);stroke:none">
+                    <circle cx="93" cy="64" r="1.4"/>
+                    <circle cx="106" cy="54" r="1.4"/>
+                    <circle cx="97" cy="42" r="1.2"/>
+                    <circle cx="105" cy="75" r="1.2"/>
+                </g>
+            </g>
+        </defs>
+
+        <!-- Flor de lírio (vista aberta) -->
+        <symbol id="lirio" viewBox="0 0 200 200">
+            <use href="#petala" transform="rotate(0 100 100)"/>
+            <use href="#petala" transform="rotate(120 100 100)"/>
+            <use href="#petala" transform="rotate(240 100 100)"/>
+            <use href="#petala" transform="rotate(60 100 100)"/>
+            <use href="#petala" transform="rotate(180 100 100)"/>
+            <use href="#petala" transform="rotate(300 100 100)"/>
+            <circle cx="100" cy="100" r="22" style="fill:var(--lc,none);stroke:none;opacity:.55"/>
+            <g style="fill:none;stroke:var(--ls,currentColor)" stroke-width="1.1" stroke-linecap="round">
+                <path d="M100 100L82 58M100 100L92 50M100 100L108 52M100 100L119 60M100 100L76 76M100 100L124 78"/>
+            </g>
+            <g style="fill:var(--la,none);stroke:var(--ls,currentColor)" stroke-width="1">
+                <ellipse cx="82" cy="57" rx="3" ry="5.5" transform="rotate(-23 82 57)"/>
+                <ellipse cx="92" cy="49" rx="3" ry="5.5" transform="rotate(-9 92 49)"/>
+                <ellipse cx="108" cy="51" rx="3" ry="5.5" transform="rotate(9 108 51)"/>
+                <ellipse cx="119" cy="59" rx="3" ry="5.5" transform="rotate(25 119 59)"/>
+                <ellipse cx="76" cy="75" rx="3" ry="5.5" transform="rotate(-45 76 75)"/>
+                <ellipse cx="124" cy="77" rx="3" ry="5.5" transform="rotate(47 124 77)"/>
+            </g>
+        </symbol>
+
+        <!-- Lírio com haste e folhas -->
+        <symbol id="lirio-planta" viewBox="0 0 120 200">
+            <g style="fill:none;stroke:var(--ls,currentColor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 80C60 120 58 160 54 198"/>
+                <path d="M57 150C36 138 26 120 22 104C42 112 54 128 57 150z" style="fill:var(--lv,none)"/>
+                <path d="M58 170C80 158 92 142 98 126C76 134 62 150 58 170z" style="fill:var(--lv,none)"/>
+                <use href="#lirio" x="0" y="0" width="120" height="120"/>
+            </g>
+        </symbol>
+
+        <!-- Folhas -->
+        <symbol id="folhas" viewBox="0 0 200 110">
+            <g style="fill:var(--lv,#8F8D5E);stroke:rgba(70,70,40,.35)" stroke-width="1">
+                <path d="M6 100C30 52 92 24 190 12C158 66 84 100 6 100z"/>
+                <path d="M40 104C70 80 120 70 170 74C140 100 90 112 40 104z" opacity=".8"/>
+            </g>
+            <path d="M10 98C60 70 120 40 186 14" fill="none" stroke="rgba(70,70,40,.4)"/>
+        </symbol>
+    </svg>
+
+
     <!-- CABEÇALHO -->
     <header class="topbar">
 
         <div class="container topbar__content">
 
-            <!-- LOGO -->
-            <a class="brand" href="#">
-                <span class="brand__name">Dêlírios</span>
-                <span class="brand__byline">POR VALÉRIA</span>
+            <a class="brand" href="index.html" aria-label="Blog Dêlírios - Página inicial">
+                <span class="brand__name">Blog Dêlírios</span>
+                <span class="brand__byline">POR VALÉRIA GOMES</span>
             </a>
 
             <!-- MENU MOBILE -->
             <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
-            <label for="menu-toggle" class="menu-button">
+            <label for="menu-toggle" class="menu-button" aria-label="Abrir menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -56,7 +113,8 @@
                 <a href="eventos.html">Eventos</a>
                 <a href="depoimentos.html">Depoimentos</a>
                 <a href="projeto-social.html">Projeto Social</a>
-                <a href="doacoes.html" class="navigation__donate">Doações</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html" class="navigation__donate">Apoio</a>
 
             </nav>
 
@@ -73,39 +131,36 @@
     <main>
 
         <!-- SEÇÃO INICIAL -->
-        <section class="hero container" id="inicio">
+        <section class="hero" id="inicio">
 
-            <p class="hero__handwritten">
-                um pedaço de mim
-            </p>
+            <svg class="hero__curva" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 290C110 270 230 160 400 10" fill="none" stroke="#C99A50" stroke-width="1.2"/>
+            </svg>
 
-            <div class="hero__content">
+            <svg class="deco deco--hero-leaf leaf" viewBox="0 0 200 110" aria-hidden="true">
+                <use href="#folhas"/>
+            </svg>
+
+            <div class="container hero__content">
 
                 <!-- TEXTO PRINCIPAL -->
                 <div class="hero__text">
 
-                    <span class="eyebrow">
-                        Literatura • Afeto • Transformação
-                    </span>
+                    <p class="hero__script">
+                        Literatura para pensar, sentir e transbordar.
+                    </p>
 
-                    <h1>
-                        Onde a<br>
-                        literatura<br>
-                        <em>encontra</em><br>
-                        emoções e<br>
-                        pessoas.
-                    </h1>
+                    <h1>Blog Dêlírios</h1>
 
                     <p class="hero__description">
-                        A presença digital de Valéria: um espaço dedicado
-                        à poesia, aos livros e aos encontros que transformam
-                        histórias em novos caminhos.
+                        Um espaço de literatura, cultura e liberdade,
+                        onde palavras florescem e vozes se encontram.
                     </p>
 
                     <div class="hero__actions">
 
                         <a href="sobre.html" class="button">
-                            Conheça o projeto
+                            Conheça o projeto <span aria-hidden="true">→</span>
                         </a>
 
                         <a href="eventos.html" class="button button--outline">
@@ -116,50 +171,78 @@
 
                 </div>
 
+            </div>
 
-                <!-- IMAGEM PRINCIPAL -->
-                <div class="hero-art">
+            <!-- IMAGEM PRINCIPAL: MULHER E LÍRIOS -->
+            <div class="hero-art">
+                <img
+                    src="img/lirio-mulher-hero.jpg"
+                    alt="Ilustração de uma mulher de perfil, cercada por lírios cor-de-rosa"
+                    class="hero-art__image"
+                >
+            </div>
 
-                    <div class="hero-art__outline"></div>
+        </section>
 
-                    <div class="hero-art__photo-placeholder">
 
-                        <span class="placeholder-label">
-                            Sua imagem principal aqui
-                        </span>
+        <!-- NÚMEROS DE IMPACTO -->
+        <section class="impact-section" id="impacto">
 
-                        <span class="placeholder-flower">
-                            ✿
-                        </span>
+            <svg class="deco deco--imp-l lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+            <svg class="deco deco--imp-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+            <svg class="deco deco--imp-leaf leaf" viewBox="0 0 200 110" aria-hidden="true"><use href="#folhas"/></svg>
 
-                    </div>
+            <div class="container">
 
-                    <!-- ELEMENTO DECORATIVO -->
-                    <div class="hero-art__paper">
+                <div class="section-head">
 
-                        <span>✳</span>
+                    <p class="kicker-line">Números de impacto</p>
 
-                        <small>
-                            flores<br>
-                            e palavras
-                        </small>
+                    <h2>Um projeto que floresce e <em>transforma.</em></h2>
 
-                    </div>
+                    <p>A literatura aproxima, conecta e inspira. É por isso que seguimos em frente.</p>
 
-                    <!-- SELO DECORATIVO -->
-                    <div class="hero-art__seal">
+                </div>
 
-                        <span>♧</span>
+                <div class="impact-grid">
 
-                        <small>PALAVRA VIVA</small>
+                    <article class="impact-card impact-card--purple">
 
-                    </div>
+                        <svg class="impact-card__lirio lirio lirio--branco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
 
-                    <!-- DESTAQUE: NOVA PUBLICAÇÃO -->
-                    <a class="hero-art__news" href="texto.html?texto=o-avesso-do-silencio">
-                        <small>Nova publicação</small>
-                        <strong>O avesso do silêncio</strong>
-                    </a>
+                        <div class="impact-card__body">
+                            <span class="impact-card__number">XX+</span>
+                            <h3>Gentes alcançadas</h3>
+                            <p>Leitores que encontram no Dêlírios um espaço de acolhimento e reflexão.</p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="impact-card impact-card--pink">
+
+                        <svg class="impact-card__lirio lirio lirio--rosa" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+
+                        <div class="impact-card__body">
+                            <span class="impact-card__number">XX+</span>
+                            <h3>Ações realizadas</h3>
+                            <p>Publicações, eventos e iniciativas para levar a literatura mais longe.</p>
+                        </div>
+
+                    </article>
+
+
+                    <article class="impact-card impact-card--cream">
+
+                        <svg class="impact-card__lirio lirio lirio--traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+
+                        <div class="impact-card__body">
+                            <span class="impact-card__number">XX+</span>
+                            <h3>Projetos sociais</h3>
+                            <p>Ações que conectam literatura, cultura e transformação social.</p>
+                        </div>
+
+                    </article>
 
                 </div>
 
@@ -168,145 +251,186 @@
         </section>
 
 
-<!-- NÚMEROS DE IMPACTO -->
-<section class="impact-section container" id="impacto">
+        <!-- PUBLICAÇÕES E RECITAIS -->
+        <section class="literario">
 
-    <div class="impact-section__heading">
-        <span class="section-kicker">Palavras que transformam</span>
+            <svg class="deco deco--lit-l lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+            <svg class="deco deco--lit-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
 
-        <h2>O impacto de uma história compartilhada.</h2>
+            <div class="container">
 
-        <p>
-            Cada palavra, encontro e iniciativa representa uma oportunidade
-            de alcançar pessoas e transformar experiências.
-        </p>
-    </div>
+                <div class="literario__grid">
 
-    <div class="impact-grid">
+                    <!-- PUBLICAÇÕES -->
+                    <div class="publicacoes" id="publicacoes">
 
-        <!-- PESSOAS ALCANÇADAS -->
-        <article class="impact-card impact-card--purple">
+                        <div class="publicacoes__texto">
 
-            <span class="impact-card__number">XX+</span>
+                            <p class="kicker">Para ler devagar</p>
 
-            <h3>Pessoas alcançadas</h3>
+                            <h2>Poesias, rascunhos &amp; Saraus</h2>
 
-            <p>
-                Pessoas que tiveram contato com a literatura
-                e com as mensagens compartilhadas por Valéria.
-            </p>
+                            <p class="lead">
+                                Um arquivo literário vivo, onde compartilho textos,
+                                poesias, páginas em processo e palavras que também
+                                ganham voz nos encontros.
+                            </p>
 
-        </article>
+                            <a href="publicacoes.html" class="button button--sm">
+                                Ver todas as publicações <span aria-hidden="true">→</span>
+                            </a>
 
-        <!-- AÇÕES REALIZADAS -->
-        <article class="impact-card impact-card--pink">
+                        </div>
 
-            <span class="impact-card__number">XX+</span>
+                        <div class="papel" aria-hidden="true">
+                            <svg class="lirio lirio--traco" viewBox="0 0 120 200"><use href="#lirio-planta"/></svg>
+                        </div>
 
-            <h3>Ações realizadas</h3>
-
-            <p>
-                Encontros, eventos, iniciativas e atividades
-                que aproximam pessoas por meio da literatura.
-            </p>
-
-        </article>
-
-        <!-- OBRAS PUBLICADAS -->
-        <article class="impact-card impact-card--cream">
-
-            <span class="impact-card__number">XX+</span>
-
-            <h3>Obras publicadas</h3>
-
-            <p>
-                Livros e produções literárias que dão voz
-                às histórias, aos sentimentos e às experiências.
-            </p>
-
-        </article>
-
-    </div>
-
-</section>
+                    </div>
 
 
+                    <!-- RECITAIS E SARAUS -->
+                    <div class="recitais" id="recitais">
 
-        <!-- PUBLICAÇÕES: POESIAS E RASCUNHOS (cards montados por js/publicacoes.js) -->
-        <section class="content-section container" id="publicacoes">
+                        <div class="recitais__texto">
 
-            <p class="section-kicker">
-                Para ler devagar
-            </p>
+                            <p class="kicker">Poesia em voz alta</p>
 
-            <h2>Poesias, rascunhos &amp; recitais</h2>
+                            <h2>Quando a palavra ganha corpo, o sentir se amplia.</h2>
 
-            <p class="section-lead">
-                Um arquivo literário vivo com textos publicados,
-                páginas em processo e poesia em voz alta.
-            </p>
+                            <p class="lead">
+                                Acompanhe recitais, performances, saraus
+                                e conversas sobre o ofício de escrever.
+                            </p>
 
-            <div class="content-grid" id="lista-textos"></div>
+                            <a href="videos.html" class="button button--sm">
+                                Ver todos os vídeos <span aria-hidden="true">→</span>
+                            </a>
 
-        </section>
+                        </div>
 
+                        <div id="video-destaque"></div>
 
-        <!-- RECITAIS (player montado por js/videos.js) -->
-        <section class="content-section container" id="recitais">
-
-            <div class="recitais">
-
-                <div class="recitais__texto">
-
-                    <p class="section-kicker">
-                        Poesia em voz alta
-                    </p>
-
-                    <h2>Quando a palavra ganha corpo, o sentir se amplia.</h2>
-
-                    <p class="section-lead">
-                        Assista aos recitais, performances e conversas
-                        sobre o ofício de escrever.
-                    </p>
-
-                    <a href="videos.html" class="button">
-                        Ver todos os vídeos
-                    </a>
+                    </div>
 
                 </div>
 
-                <div id="video-destaque"></div>
+                <!-- Cartões preenchidos por js/publicacoes.js -->
+                <div id="lista-textos"></div>
 
             </div>
 
         </section>
 
 
-        <!-- PLACEHOLDERS DE LIVROS E EVENTOS (serão substituídos nas próximas sprints) -->
-        <section class="content-section container">
+        <!-- LIVROS, EVENTOS, EQUIPE E APOIO -->
+        <section class="destaques" id="destaques">
 
-            <div class="content-grid">
+            <svg class="deco deco--des-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+            <svg class="deco deco--des-leaf leaf" viewBox="0 0 200 110" aria-hidden="true"><use href="#folhas"/></svg>
 
-                <article class="content-card" id="livros">
+            <div class="container">
 
-                    <h3>Livros</h3>
+                <div class="section-head">
 
-                    <p>
-                        Espaço para divulgar obras e lançamentos.
-                    </p>
+                    <p class="kicker-line">Encontros e possibilidades</p>
 
-                </article>
-
-
-                <article class="content-card" id="eventos">
-
-                    <h3>Eventos</h3>
+                    <h2>Um espaço feito de palavras e <em>encontros.</em></h2>
 
                     <p>
-                        Espaço para divulgar encontros e recitais.
+                        Conheça outras partes do Blog Dêlírios e descubra
+                        maneiras de participar dessa construção coletiva.
                     </p>
 
-                </article>
+                </div>
+
+                <div class="destaques-grid">
+
+                    <article class="destaque-card" id="livros">
+
+                        <svg class="destaque-card__lirio lirio lirio--rosa-traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+
+                        <div class="destaque-card__body">
+                            <h3>Livros</h3>
+                            <p>Conheça as obras literárias e os caminhos da escrita.</p>
+                            <a href="livros.html" class="button button--sm">Conhecer livros</a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="destaque-card" id="eventos">
+
+                        <svg class="destaque-card__lirio lirio lirio--rosa-traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+
+                        <div class="destaque-card__body">
+                            <h3>Eventos e Saraus</h3>
+                            <p>Encontros para escrever, compartilhar histórias, ouvir e celebrar a literatura.</p>
+                            <a href="eventos.html" class="button button--sm">Conhecer eventos</a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="destaque-card" id="equipe">
+
+                        <svg class="destaque-card__lirio lirio lirio--traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+
+                        <div class="destaque-card__body">
+                            <h3>Equipe</h3>
+                            <p>Conheça as pessoas que fazem parte do projeto.</p>
+                            <a href="equipe.html" class="button button--sm">Conhecer a equipe</a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="destaque-card" id="apoio">
+
+                        <svg class="destaque-card__lirio lirio lirio--traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+
+                        <div class="destaque-card__body">
+                            <h3>Apoio</h3>
+                            <p>Formas de apoiar e fortalecer as iniciativas do Blog Dêlírios.</p>
+                            <a href="apoio.html" class="button button--sm">Saiba como apoiar</a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJETO SOCIAL -->
+        <section class="social" id="projeto-social">
+
+            <svg class="deco deco--soc-l lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+            <svg class="deco deco--soc-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+            <svg class="deco deco--soc-leaf leaf" viewBox="0 0 200 110" aria-hidden="true"><use href="#folhas"/></svg>
+
+            <div class="container">
+
+                <div class="section-head section-head--social">
+
+                    <p class="kicker-line">Literatura e participação</p>
+
+                    <h2>Palavras também constroem caminhos.</h2>
+
+                    <p>
+                        A literatura pode aproximar gentes, abrir espaços
+                        de expressão e fortalecer iniciativas coletivas.
+                        Conheça o projeto social e as ações que fazem
+                        parte dessa proposta.
+                    </p>
+
+                </div>
+
+                <a href="projeto-social.html" class="button">
+                    Conheça o projeto social <span aria-hidden="true">→</span>
+                </a>
 
             </div>
 
@@ -318,50 +442,51 @@
     <!-- RODAPÉ -->
     <footer class="footer" id="participar">
 
+        <svg class="deco deco--footer lirio lirio--branco" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+
         <div class="container footer__content">
 
-            <!-- IDENTIDADE -->
             <div>
 
-                <a class="brand brand--footer" href="#">
+                <a class="brand brand--footer" href="index.html">
 
                     <span class="brand__name">
-                        dêlírios
+                        Blog Dêlírios
                     </span>
 
                     <span class="brand__byline">
-                        POR VALÉRIA
+                        POR VALÉRIA GOMES
                     </span>
 
                 </a>
 
                 <p class="footer__phrase">
-                    Literatura para sentir,<br>
-                    pensar e transformar.
+                    Literatura para pensar,<br>
+                    sentir e transbordar.
                 </p>
 
             </div>
 
 
-            <!-- LINKS -->
             <div class="footer__links">
 
-                <a href="#publicacoes">Publicações</a>
-                <a href="#livros">Livros</a>
-                <a href="#eventos">Eventos</a>
-                <a href="#projeto-social">Projeto social</a>
-                <a href="#doacoes">Doações</a>
-                <a href="#depoimentos">Depoimentos</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html">Apoio</a>
+                <a href="depoimentos.html">Depoimentos</a>
 
             </div>
 
 
-            <!-- CONTATO -->
             <div class="footer__contact">
 
                 <span>Vamos conversar?</span>
 
-                <a href="#contato">
+                <a href="participar.html">
                     Entre em contato
                 </a>
 
@@ -370,20 +495,22 @@
         </div>
 
 
-        <!-- COPYRIGHT -->
         <div class="container footer__bottom">
 
             <span>
-                © 2026 dêlírios por Valéria. Todos os direitos reservados.
+                © 2026 Blog Dêlírios por Valéria Gomes.
+                Todos os direitos reservados.
             </span>
 
-            <span>
-                Feito com afeto.
+            <span class="footer__signature">
+                Feito com propósito e palavras.
+                <svg class="lirio lirio--rosa-traco" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
             </span>
 
         </div>
 
     </footer>
+
 
     <!-- SCRIPTS -->
     <script src="js/dados.js"></script>
