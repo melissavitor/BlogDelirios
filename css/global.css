@@ -1,31 +1,45 @@
-
 /* =====================================================
-   BLOG DELÍRIOS - ESTILOS GLOBAIS
+   BLOG DÊLÍRIOS — ESTILOS GLOBAIS
+   Identidade: literatura, força feminina e lírios
    ===================================================== */
 
 
 /* 1. VARIÁVEIS GLOBAIS */
 
 :root {
-    --color-ink: #261d20;
-    --color-purple: #64299a;
-    --color-purple-dark: #512080;
-    --color-pink: #f58bd0;
-    --color-pink-soft: #f9e8f2;
-    --color-cream: #faf7f4;
-    --color-paper: #fffdfb;
-    --color-line: #eadde5;
+    --color-ink: #2E1A36;
+
+    --color-purple: #6B3F74;        /* bordô */
+    --color-purple-dark: #4F2A5C;   /* vinho escuro */
+
+    --color-pink: #D4553A;          /* rosa queimado */
+    --color-pink-soft: #F9D3CF;     /* rosa claro */
+    --color-blush: #FCE9E5;         /* rosa suave */
+
+    --color-cream: #FFF5EF;
+    --color-paper: #FFFAF6;
+
+    --color-line: #EBCDCD;
+
+    --color-gold: #E8A12F;
+    --color-wine: #4F2A5C;
+    --color-rose: #D4553A;
+    --color-leaf: #78A272;
+
+    --color-teal: #0F7A85;
+    --color-muted: #5E4468;
 
     --font-display: "DM Serif Display", Georgia, serif;
     --font-body: "DM Sans", Arial, sans-serif;
     --font-hand: "Patrick Hand", cursive;
+    --font-script: "Allura", "Brush Script MT", cursive;
 
     --container-width: 1240px;
     --page-gutter: 36px;
 
     --radius-pill: 999px;
 
-    --shadow-soft: 0 18px 45px rgba(45, 25, 40, 0.12);
+    --shadow-soft: 0 18px 45px rgba(79, 42, 92, 0.13);
 }
 
 
@@ -43,14 +57,15 @@ html {
 
 body {
     min-width: 320px;
+    overflow-x: hidden;
 
     background:
         radial-gradient(
             ellipse at 8% 8%,
-            rgba(248, 218, 237, 0.72),
+            rgba(249, 211, 207, 0.8),
             transparent 34rem
         ),
-        var(--color-cream);
+        var(--color-blush);
 
     color: var(--color-ink);
     font-family: var(--font-body);
@@ -65,6 +80,15 @@ a {
 button,
 input {
     font: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 3px;
 }
 
 .container {
@@ -83,15 +107,14 @@ input {
     position: relative;
     z-index: 10;
 
-    background: rgba(250, 247, 244, 0.78);
+    background: rgba(252, 233, 229, 0.96);
 }
 
 .topbar__content {
     min-height: 93px;
 
     display: grid;
-
-    grid-template-columns: 190px 1fr 150px;
+    grid-template-columns: auto 1fr auto;
 
     align-items: center;
     gap: 24px;
@@ -108,24 +131,25 @@ input {
     width: fit-content;
 
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
 
-    color: var(--color-purple);
+    color: var(--color-purple-dark);
     line-height: 1;
 }
 
 .brand__name {
     font-family: var(--font-display);
-    font-size: 31px;
-    letter-spacing: -1.5px;
+    font-size: 36px;
+    letter-spacing: -1.2px;
 }
 
 .brand__byline {
-    margin-top: 5px;
+    margin-top: 4px;
 
-    color: #a64a72;
+    color: var(--color-pink);
 
-    font-size: 8px;
+    font-size: 8.5px;
+    font-weight: 700;
     letter-spacing: 2px;
 }
 
@@ -138,19 +162,28 @@ input {
     align-items: center;
     justify-content: center;
 
-    gap: clamp(12px, 1.55vw, 25px);
+    gap: clamp(12px, 1.7vw, 28px);
 }
 
 .navigation a {
+    color: var(--color-ink);
+
     font-size: 11px;
-    letter-spacing: 0.04em;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
     white-space: nowrap;
 
     transition: color 180ms ease;
 }
 
 .navigation a:hover {
+    color: var(--color-pink);
+}
+
+.navigation a[aria-current="page"] {
     color: var(--color-purple);
+    font-weight: 700;
 }
 
 .navigation__donate::before {
@@ -165,7 +198,7 @@ input {
 
     border-radius: 50%;
 
-    background: var(--color-pink);
+    background: var(--color-gold);
     vertical-align: 1px;
 }
 
@@ -175,37 +208,57 @@ input {
 .button {
     display: inline-flex;
 
-    min-height: 46px;
+    min-height: 48px;
 
-    padding: 0 25px;
+    padding: 0 30px;
 
     align-items: center;
     justify-content: center;
+    gap: 10px;
 
-    border: 0;
+    border: 1.5px solid var(--color-purple-dark);
     border-radius: var(--radius-pill);
 
-    background: var(--color-purple);
-    color: white;
+    background: var(--color-purple-dark);
+    color: #fff;
 
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
 
     transition:
         background 180ms ease,
+        color 180ms ease,
         transform 180ms ease;
 }
 
 .button:hover {
-    background: var(--color-purple-dark);
+    background: var(--color-purple);
     transform: translateY(-2px);
+}
+
+.button--sm {
+    min-height: 40px;
+    padding: 0 22px;
+    font-size: 12.5px;
 }
 
 .button--header {
     justify-self: end;
+    min-height: 44px;
     min-width: 124px;
+}
+
+.button--outline {
+    border-color: var(--color-pink);
+
+    background: transparent;
+    color: var(--color-purple-dark);
+}
+
+.button--outline:hover {
+    background: var(--color-pink-soft);
+    color: var(--color-purple-dark);
 }
 
 
@@ -217,52 +270,7 @@ input {
 }
 
 
-/* 5. SEÇÃO PRINCIPAL - HERO */
-
-.hero {
-    padding-top: 7px;
-    padding-bottom: 80px;
-}
-
-
-/* FRASE DECORATIVA */
-
-.hero__handwritten {
-    margin: 0 0 5px 24%;
-
-    color: var(--color-purple);
-
-    font-family: var(--font-hand);
-    font-size: clamp(24px, 2.3vw, 32px);
-    font-weight: 700;
-
-    transform: rotate(-2deg);
-}
-
-
-/* ORGANIZAÇÃO DO CONTEÚDO */
-
-.hero__content {
-    display: grid;
-
-    grid-template-columns:
-        minmax(320px, 0.95fr)
-        minmax(420px, 1.05fr);
-
-    align-items: center;
-
-    gap: clamp(35px, 5vw, 75px);
-}
-
-
-/* TEXTO PRINCIPAL */
-
-.hero__text {
-    padding-top: 3px;
-}
-
-
-/* ETIQUETA */
+/* 5. ETIQUETA, SEÇÕES E TÍTULOS (usados em outras páginas) */
 
 .eyebrow {
     display: inline-flex;
@@ -273,10 +281,10 @@ input {
 
     align-items: center;
 
-    border: 1px solid #ead1e4;
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-pill);
 
-    background: rgba(255, 253, 251, 0.72);
+    background: rgba(255, 250, 246, 0.85);
 
     color: var(--color-purple);
 
@@ -286,219 +294,6 @@ input {
     text-transform: uppercase;
 }
 
-
-/* TÍTULO */
-
-.hero h1 {
-    margin-top: 17px;
-
-    font-family: var(--font-display);
-    font-size: clamp(58px, 7.1vw, 88px);
-    font-weight: 400;
-
-    letter-spacing: -0.055em;
-    line-height: 0.88;
-}
-
-.hero h1 em {
-    color: var(--color-purple);
-    font-weight: 400;
-}
-
-
-/* DESCRIÇÃO */
-
-.hero__description {
-    max-width: 390px;
-
-    margin: 25px 0 22px;
-
-    color: #655a5e;
-    font-size: 15px;
-}
-
-
-/* 6. ÁREA DA IMAGEM */
-
-.hero-art {
-    position: relative;
-
-    min-height: 390px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-}
-
-
-/* CONTORNO AZUL */
-
-.hero-art__outline {
-    position: absolute;
-
-    top: 12%;
-    left: 9%;
-
-    width: 78%;
-    height: 88%;
-
-    border: 2px solid #00c4df;
-
-    border-radius: 36px 12px 0 0;
-
-    transform: rotate(2deg);
-}
-
-
-/* IMAGEM PRINCIPAL */
-
-.hero-art__photo-placeholder {
-    position: relative;
-    z-index: 1;
-
-    width: 78%;
-    min-height: 340px;
-
-    margin-left: 8%;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-
-    border-radius: 30px 30px 0 0;
-
-    background:
-        radial-gradient(
-            circle at 68% 28%,
-            rgba(255,255,255,.14),
-            transparent 15%
-        ),
-        linear-gradient(
-            145deg,
-            #17201e,
-            #293a35 55%,
-            #111817
-        );
-
-    box-shadow: var(--shadow-soft);
-}
-
-.placeholder-label {
-    max-width: 170px;
-
-    padding: 10px 15px;
-
-    border: 1px solid rgba(255,255,255,.4);
-    border-radius: 5px;
-
-    color: rgba(255,255,255,.8);
-
-    font-size: 11px;
-    text-align: center;
-}
-
-.placeholder-flower {
-    position: absolute;
-
-    top: 18%;
-    right: 17%;
-
-    color: #e9e4d6;
-    font-size: 100px;
-
-    opacity: .65;
-}
-
-
-/* CARTÃO DECORATIVO */
-
-.hero-art__paper {
-    position: absolute;
-    z-index: 2;
-
-    left: 0;
-    top: 28%;
-
-    width: 125px;
-    height: 175px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 10px;
-
-    background: var(--color-paper);
-
-    box-shadow: var(--shadow-soft);
-
-    transform: rotate(-6deg);
-}
-
-.hero-art__paper span {
-    color: #c58b53;
-    font-size: 48px;
-}
-
-.hero-art__paper small {
-    color: #71636a;
-
-    font-size: 9px;
-    letter-spacing: .12em;
-
-    text-align: center;
-    text-transform: uppercase;
-}
-
-
-/* SELO ROSA */
-
-.hero-art__seal {
-    position: absolute;
-    z-index: 3;
-
-    top: 24%;
-    left: 17%;
-
-    width: 92px;
-    height: 92px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: var(--color-pink);
-    color: var(--color-purple);
-
-    transform: rotate(-12deg);
-}
-
-.hero-art__seal span {
-    font-size: 25px;
-}
-
-.hero-art__seal small {
-    margin-top: 4px;
-
-    font-size: 7px;
-    letter-spacing: .1em;
-}
-
-
-/* 7. SEÇÕES E GRID */
-
 .content-section {
     padding-top: 65px;
     padding-bottom: 85px;
@@ -507,7 +302,7 @@ input {
 }
 
 .section-kicker {
-    color: var(--color-purple);
+    color: var(--color-pink);
 
     font-size: 11px;
     font-weight: 700;
@@ -518,13 +313,21 @@ input {
 .content-section h2 {
     margin: 8px 0 28px;
 
+    color: var(--color-purple-dark);
+
     font-family: var(--font-display);
     font-size: clamp(38px, 5vw, 58px);
     font-weight: 400;
 }
 
+.section-lead {
+    max-width: 560px;
 
-/* GRID DE CARDS */
+    margin: -14px 0 32px;
+
+    color: var(--color-muted);
+    font-size: 15px;
+}
 
 .content-grid {
     display: grid;
@@ -533,9 +336,6 @@ input {
 
     gap: 20px;
 }
-
-
-/* CARDS */
 
 .content-card {
     min-height: 170px;
@@ -546,6 +346,15 @@ input {
     border-radius: 18px;
 
     background: var(--color-paper);
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.content-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
 }
 
 .content-card h3 {
@@ -559,18 +368,48 @@ input {
 }
 
 .content-card p {
-    color: #6e6267;
+    margin-bottom: 18px;
+
+    color: var(--color-muted);
     font-size: 13px;
 }
 
 
-/* 8. RODAPÉ */
+/* 6. LINK VOLTAR — PÁGINAS INTERNAS */
+
+.voltar {
+    display: inline-block;
+
+    margin-bottom: 26px;
+
+    color: var(--color-purple);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.voltar:hover {
+    color: var(--color-pink);
+}
+
+
+/* 7. RODAPÉ */
 
 .footer {
-    padding: 55px 0 18px;
+    position: relative;
+    overflow: hidden;
 
-    background: #241b27;
-    color: #fff9fc;
+    padding: 56px 0 0;
+
+    background: var(--color-purple-dark);
+    color: var(--color-cream);
+}
+
+.footer .container {
+    position: relative;
+    z-index: 1;
 }
 
 
@@ -579,22 +418,38 @@ input {
 .footer__content {
     display: grid;
 
-    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-columns: minmax(220px, 1fr) 2.2fr minmax(210px, 0.9fr);
 
-    gap: 35px;
+    align-items: center;
 
-    padding-bottom: 42px;
+    padding-bottom: 38px;
+}
+
+.footer__content > * {
+    padding: 8px 38px;
+}
+
+.footer__content > *:first-child {
+    padding-left: 0;
+}
+
+.footer__content > *:last-child {
+    padding-right: 0;
 }
 
 
 /* LOGO DO RODAPÉ */
 
 .brand--footer {
-    color: #f4c7e4;
+    color: var(--color-cream);
+}
+
+.brand--footer .brand__name {
+    font-size: 40px;
 }
 
 .brand--footer .brand__byline {
-    color: #e5a7cc;
+    color: var(--color-gold);
 }
 
 
@@ -603,35 +458,50 @@ input {
 .footer__phrase {
     margin-top: 18px;
 
-    color: #d7cbd4;
+    color: #F3E1E4;
 
-    font-family: var(--font-display);
-    font-size: 21px;
-
-    line-height: 1.25;
+    font-size: 15px;
+    line-height: 1.45;
 }
 
 
 /* LINKS DO RODAPÉ */
 
 .footer__links {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
 
-    grid-template-columns: repeat(2, max-content);
+    gap: 10px 0;
 
-    gap: 12px 25px;
+    min-height: 96px;
 
-    align-content: start;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.footer__links a,
-.footer__contact {
-    color: #e8dfe6;
+.footer__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-right: 14px;
+
+    color: #F3E6E4;
     font-size: 12px;
 }
 
+.footer__links a + a::before {
+    content: "";
+
+    width: 1px;
+    height: 12px;
+
+    background: rgba(255, 255, 255, 0.35);
+}
+
 .footer a:hover {
-    color: var(--color-purple);
+    color: var(--color-pink-soft);
 }
 
 
@@ -641,12 +511,34 @@ input {
     display: flex;
 
     flex-direction: column;
+    align-items: flex-start;
 
-    gap: 9px;
+    gap: 14px;
+
+    color: #F3E6E4;
+    font-size: 13px;
 }
 
 .footer__contact a {
-    color: #f4b8df;
+    display: inline-flex;
+
+    min-height: 42px;
+    padding: 0 32px;
+
+    align-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--radius-pill);
+
+    color: #fff;
+    font-size: 13px;
+
+    transition: background 180ms ease;
+}
+
+.footer__contact a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
 }
 
 
@@ -656,19 +548,32 @@ input {
     display: flex;
 
     justify-content: space-between;
+    align-items: center;
 
     gap: 20px;
 
-    padding-top: 17px;
+    padding-top: 16px;
+    padding-bottom: 20px;
 
-    border-top: 1px solid rgba(255,255,255,.16);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
 
-    color: #bcaeba;
-    font-size: 10px;
+    color: #D9C4DD;
+    font-size: 10.5px;
+}
+
+.footer__signature {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer__signature svg {
+    width: 26px;
+    height: 26px;
 }
 
 
-/* 9. RESPONSIVIDADE - TABLETS */
+/* 8. RESPONSIVIDADE — TABLETS */
 
 @media (max-width: 980px) {
 
@@ -677,7 +582,6 @@ input {
     }
 
     .topbar__content {
-        grid-template-columns: 150px 1fr auto;
         gap: 15px;
     }
 
@@ -687,24 +591,35 @@ input {
 
     .navigation a {
         font-size: 10px;
+        letter-spacing: 0.04em;
     }
 
-    .hero__content {
-        grid-template-columns:
-            minmax(280px, .9fr)
-            minmax(330px, 1.1fr);
-
-        gap: 25px;
+    .footer__content {
+        grid-template-columns: 1fr;
+        gap: 22px;
     }
 
-    .hero h1 {
-        font-size: clamp(55px, 7vw, 72px);
+    .footer__content > * {
+        padding: 0;
+    }
+
+    .footer__links {
+        min-height: 0;
+        padding: 20px 0;
+
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .content-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
 
 
-/* 10. RESPONSIVIDADE - CELULARES */
+/* 9. RESPONSIVIDADE — CELULARES */
 
 @media (max-width: 760px) {
 
@@ -717,6 +632,7 @@ input {
 
         grid-template-columns: 1fr auto auto;
     }
+
 
     /* ÍCONE DO MENU */
 
@@ -738,8 +654,9 @@ input {
         width: 23px;
         height: 2px;
 
-        background: var(--color-purple);
+        background: var(--color-purple-dark);
     }
+
 
     /* MENU EXPANSÍVEL */
 
@@ -761,7 +678,7 @@ input {
 
         border-bottom: 1px solid var(--color-line);
 
-        background: var(--color-cream);
+        background: var(--color-blush);
     }
 
     .navigation a {
@@ -772,112 +689,48 @@ input {
         display: flex;
     }
 
+
+    /* BOTÃO DO CABEÇALHO */
+
     .button--header {
         min-width: auto;
         min-height: 39px;
 
-        padding-inline: 17px;
+        padding-inline: 18px;
 
-        font-size: 9px;
+        font-size: 12px;
     }
-
-    /* HERO */
-
-    .hero {
-        padding-top: 18px;
-    }
-
-    .hero__handwritten {
-        margin-left: 12%;
-    }
-
-    .hero__content {
-        grid-template-columns: 1fr;
-    }
-
-    .hero__text {
-        position: relative;
-        z-index: 2;
-    }
-
-    .hero h1 {
-        font-size: clamp(58px, 13vw, 78px);
-    }
-
-    .hero-art {
-        min-height: 330px;
-        margin-top: 5px;
-    }
-
-    .hero-art__photo-placeholder {
-        min-height: 290px;
-    }
-
-    /* CARDS */
 
     .content-grid {
         grid-template-columns: 1fr;
     }
 
-    /* RODAPÉ */
-
-    .footer__content {
-        grid-template-columns: 1fr 1fr;
+    .footer__links a + a::before {
+        display: none;
     }
 
-    .footer__contact {
-        grid-column: 1 / -1;
+    .footer__links {
+        gap: 10px 18px;
     }
 
 }
 
 
-/* 11. RESPONSIVIDADE - TELAS PEQUENAS */
+/* 10. RESPONSIVIDADE — TELAS PEQUENAS */
 
 @media (max-width: 480px) {
 
     .brand__name {
-        font-size: 27px;
+        font-size: 28px;
     }
 
-    .hero__handwritten {
-        font-size: 25px;
-    }
-
-    .eyebrow {
-        font-size: 8px;
-        letter-spacing: .1em;
-    }
-
-    .hero-art {
-        min-height: 280px;
-    }
-
-    .hero-art__photo-placeholder {
-        min-height: 250px;
-        width: 82%;
-    }
-
-    .hero-art__paper {
-        width: 92px;
-        height: 135px;
-    }
-
-    .hero-art__seal {
-        width: 75px;
-        height: 75px;
-    }
-
-    .footer__content {
-        grid-template-columns: 1fr;
-    }
-
-    .footer__contact {
-        grid-column: auto;
+    .brand--footer .brand__name {
+        font-size: 34px;
     }
 
     .footer__bottom {
         flex-direction: column;
+        align-items: flex-start;
     }
 
 }
