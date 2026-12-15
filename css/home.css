@@ -4,61 +4,22 @@
 
 
 /* =====================================================
-   ILUSTRAÇÕES BOTÂNICAS
-   O desenho dos lírios fica no <svg class="sprite"> do index.html.
-   As variáveis abaixo definem como cada instância é pintada.
+   IMAGENS DECORATIVAS
    ===================================================== */
 
-.sprite {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-}
-
-/* Lírio rosa preenchido */
-.lirio--rosa {
-    --lf: #F4A5A0;
-    --lo: 0.9;
-    --lc: #D4553A;
-    --ls: #B8432F;
-    --la: #6B3F74;
-}
-
-/* Lírio em traço fino marrom-rosado */
-.lirio--traco {
-    --lf: none;
-    --ls: #6B3F74;
-    color: #6B3F74;
-}
-
-/* Lírio em traço branco (cartão vinho / rodapé) */
-.lirio--branco {
-    --lf: none;
-    --ls: #FFF3F0;
-    color: #FFF3F0;
-}
-
-/* Lírio rosa claro com traço rosa queimado */
-.lirio--rosa-traco {
-    --lf: rgba(249, 211, 207, 0.55);
-    --ls: #D4553A;
-    --lv: rgba(120, 162, 114, 0.18);
-    color: #D4553A;
-}
-
-.leaf {
-    --lv: #78A272;
-}
-
-/* Elementos soltos nas bordas das seções.
-   Funcionam igual com <svg> ou <img src="img/...png">. */
 .deco {
     position: absolute;
     z-index: 0;
+    display: block;
     height: auto;
     max-width: none;
+    object-fit: cover;
     pointer-events: none;
+    border-radius: 0;
+    opacity: 0.78;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse, #000 48%, rgba(0,0,0,.82) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse, #000 48%, rgba(0,0,0,.82) 68%, transparent 100%);
 }
 
 .hero > .container,
@@ -89,7 +50,13 @@
     z-index: 2;
 }
 
-.deco--hero-leaf { left: -60px; bottom: -34px; width: 190px; rotate: -8deg; opacity: 0.9; }
+.deco--hero-leaf {
+    left: -60px;
+    bottom: -34px;
+    width: 190px;
+    height: 150px;
+    rotate: -8deg;
+}
 
 .hero__text {
     max-width: 560px;
@@ -140,7 +107,7 @@
 }
 
 
-/* IMAGEM PRINCIPAL — integrada ao fundo, sem moldura */
+/* IMAGEM PRINCIPAL */
 
 .hero-art {
     position: absolute;
@@ -154,6 +121,7 @@
         linear-gradient(to right, transparent 0, #000 30%),
         linear-gradient(to bottom, transparent 0, #000 14%);
     -webkit-mask-composite: source-in;
+
     mask-image:
         linear-gradient(to right, transparent 0, #000 30%),
         linear-gradient(to bottom, transparent 0, #000 14%);
@@ -168,7 +136,9 @@
     object-position: 36% 50%;
 }
 
-/* Linha dourada do hero */
+
+/* Linha decorativa do hero */
+
 .hero__curva {
     position: absolute;
     z-index: 1;
@@ -182,7 +152,7 @@
 
 
 /* =====================================================
-   TÍTULOS DE SEÇÃO (números, destaques, projeto social)
+   TÍTULOS DE SEÇÃO
    ===================================================== */
 
 .section-head {
@@ -244,9 +214,29 @@
         #FDEBE7;
 }
 
-.deco--imp-l    { left: -120px; top: 130px; width: 240px; rotate: 12deg; }
-.deco--imp-r    { right: -125px; top: 60px; width: 250px; rotate: -38deg; }
-.deco--imp-leaf { right: -40px; top: 270px; width: 170px; rotate: -35deg; }
+.deco--imp-l {
+    left: -105px;
+    top: 105px;
+    width: 245px;
+    height: 290px;
+    rotate: 12deg;
+}
+
+.deco--imp-r {
+    right: -115px;
+    top: 35px;
+    width: 250px;
+    height: 300px;
+    rotate: -28deg;
+}
+
+.deco--imp-leaf {
+    right: -40px;
+    top: 260px;
+    width: 170px;
+    height: 170px;
+    rotate: -35deg;
+}
 
 .impact-grid {
     display: grid;
@@ -290,9 +280,14 @@
     --divider: rgba(107, 63, 116, 0.3);
 }
 
+/* Fotografias dos cartões */
+
 .impact-card__lirio {
+    display: block;
     width: 100%;
     height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .impact-card__body {
@@ -336,8 +331,21 @@
         #FCE6E1;
 }
 
-.deco--lit-l { left: -120px; top: 40px; width: 200px; rotate: 18deg; }
-.deco--lit-r { right: -130px; bottom: -40px; width: 250px; rotate: -28deg; }
+.deco--lit-l {
+    left: -120px;
+    top: 40px;
+    width: 200px;
+    height: 230px;
+    rotate: 18deg;
+}
+
+.deco--lit-r {
+    right: -130px;
+    bottom: -40px;
+    width: 250px;
+    height: 270px;
+    rotate: -28deg;
+}
 
 .literario__grid {
     display: grid;
@@ -370,7 +378,7 @@
 }
 
 
-/* Publicações + papel com lírio */
+/* Publicações e papel */
 
 .publicacoes {
     display: grid;
@@ -406,13 +414,16 @@
     transform: translateX(-50%) rotate(-3deg);
 }
 
-.papel svg {
+.papel img {
+    display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
 }
 
 
-/* Recitais + vídeo */
+/* Recitais e vídeo */
 
 .recitais {
     display: grid;
@@ -427,7 +438,9 @@
     font-size: clamp(24px, 2.2vw, 30px);
 }
 
-/* Vídeo (alimentado por js/videos.js) */
+
+/* Vídeo */
+
 #video-destaque .player {
     border-radius: 18px;
     box-shadow: 0 14px 28px rgba(79, 42, 92, 0.25);
@@ -454,7 +467,9 @@
     font-size: 19px;
 }
 
-/* Espaço reservado enquanto não há vídeo cadastrado */
+
+/* Espaço reservado enquanto não há vídeo */
+
 #video-destaque .player--vazio {
     flex-direction: column;
     background:
@@ -488,7 +503,9 @@
 }
 
 
-/* Cartões de textos (js/publicacoes.js) */
+/* =====================================================
+   CARTÕES DE PUBLICAÇÕES
+   ===================================================== */
 
 #lista-textos {
     display: grid;
@@ -585,8 +602,21 @@
     background: linear-gradient(#FDEBE7, #FCE6E1);
 }
 
-.deco--des-r    { right: -130px; top: 20px; width: 230px; rotate: -20deg; }
-.deco--des-leaf { right: -50px; top: 200px; width: 170px; rotate: -28deg; }
+.deco--des-r {
+    right: -130px;
+    top: 20px;
+    width: 230px;
+    height: 260px;
+    rotate: -20deg;
+}
+
+.deco--des-leaf {
+    right: -50px;
+    top: 200px;
+    width: 170px;
+    height: 170px;
+    rotate: -28deg;
+}
 
 .destaques-grid {
     display: grid;
@@ -611,9 +641,14 @@
     box-shadow: 0 16px 30px rgba(79, 42, 92, 0.13);
 }
 
+/* Fotografias dos cartões de destaque */
+
 .destaque-card__lirio {
+    display: block;
     width: 100%;
     height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 .destaque-card h3 {
@@ -647,9 +682,29 @@
         #FCE6E1;
 }
 
-.deco--soc-l    { left: -100px; bottom: -70px; width: 290px; rotate: -14deg; }
-.deco--soc-r    { right: -110px; bottom: -40px; width: 250px; rotate: 32deg; }
-.deco--soc-leaf { right: -30px; bottom: 120px; width: 190px; rotate: -30deg; }
+.deco--soc-l {
+    left: -100px;
+    bottom: -70px;
+    width: 290px;
+    height: 320px;
+    rotate: -14deg;
+}
+
+.deco--soc-r {
+    right: -110px;
+    bottom: -40px;
+    width: 250px;
+    height: 280px;
+    rotate: 32deg;
+}
+
+.deco--soc-leaf {
+    right: -30px;
+    bottom: 120px;
+    width: 190px;
+    height: 180px;
+    rotate: -30deg;
+}
 
 .section-head--social {
     max-width: 780px;
@@ -669,15 +724,26 @@
 
 
 /* =====================================================
-   RODAPÉ — detalhes florais
+   RODAPÉ
    ===================================================== */
 
 .deco--footer {
     right: 4%;
     top: -60px;
     width: 230px;
-    opacity: 0.1;
+    height: 240px;
+    opacity: 0.12;
     rotate: 20deg;
+}
+
+.footer__signature-image {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    margin-left: 6px;
+    object-fit: cover;
+    vertical-align: middle;
+    border-radius: 50%;
 }
 
 
@@ -716,7 +782,7 @@
 
     .deco {
         scale: 0.7;
-        opacity: 0.85;
+        opacity: 0.42;
     }
 
     .impact-grid {
@@ -787,6 +853,24 @@
         grid-template-columns: 1fr;
     }
 
+    .deco--hero-leaf {
+        width: 120px;
+        height: 110px;
+    }
+
+    .impact-card__lirio {
+        height: 130px;
+    }
+
+    .destaque-card__lirio {
+        height: 130px;
+    }
+
+    .deco--footer {
+        width: 150px;
+        height: 160px;
+    }
+
 }
 
 
@@ -815,6 +899,9 @@
     }
 
 }
+
+
+/* Esconde decoração antiga do cabeçalho */
 
 .topbar .deco--tl {
     display: none;
