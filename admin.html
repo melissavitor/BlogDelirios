@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Painel da autora | Blog Dêlírios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="container admin-topo">
+
+            <a class="brand" href="index.html">
+                <span class="brand__name">Blog Dêlírios</span>
+                <span class="brand__byline">PAINEL DA AUTORA</span>
+            </a>
+
+            <a href="index.html" class="button button--sm button--outline">Ver o site</a>
+
+        </div>
+    </header>
+
+
+    <main class="container admin">
+
+        <section class="pagina-topo">
+            <p class="section-kicker">Área da Valéria</p>
+            <h1>Painel da <em>autora</em></h1>
+        </section>
+
+        <p class="alerta">
+            <strong>Protótipo da interface (Sprint 2).</strong>
+            Ainda não existe login nem servidor: nada aqui é salvo no site.
+            Os formulários geram o código pronto para colar nos arquivos de dados,
+            e a moderação funciona só neste navegador, para demonstrar o fluxo.
+            O painel de verdade, com login, vem na Sprint 3.
+        </p>
+
+        <div class="admin__abas" role="tablist" aria-label="Seções do painel">
+            <button type="button" role="tab" id="aba-textos" aria-controls="painel-textos" aria-selected="true">Textos</button>
+            <button type="button" role="tab" id="aba-videos" aria-controls="painel-videos" aria-selected="false" tabindex="-1">Vídeos</button>
+            <button type="button" role="tab" id="aba-eventos" aria-controls="painel-eventos" aria-selected="false" tabindex="-1">Eventos</button>
+            <button type="button" role="tab" id="aba-depoimentos" aria-controls="painel-depoimentos" aria-selected="false" tabindex="-1">
+                Depoimentos <span class="admin__contagem" id="contagem-pendentes" hidden>0</span>
+            </button>
+        </div>
+
+
+        <!-- TEXTOS -->
+        <section class="admin__painel" id="painel-textos" role="tabpanel" aria-labelledby="aba-textos">
+
+            <form class="formulario cartao" data-gerador="texto">
+
+                <h2>Novo texto</h2>
+
+                <div class="campo">
+                    <label for="t-titulo">Título</label>
+                    <input type="text" id="t-titulo" name="titulo" required>
+                </div>
+
+                <div class="admin__duas">
+                    <div class="campo">
+                        <label for="t-tipo">Tipo</label>
+                        <select id="t-tipo" name="tipo">
+                            <option>Poesia</option>
+                            <option>Rascunho</option>
+                            <option>Crônica</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="t-minutos">Tempo de leitura (min)</label>
+                        <input type="number" id="t-minutos" name="minutos" min="1" max="60" value="3" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="t-trecho">Trecho para o cartão</label>
+                    <input type="text" id="t-trecho" name="trecho" maxlength="140" required>
+                    <span class="campo__ajuda">Uma frase curta que aparece na Home.</span>
+                </div>
+
+                <div class="campo">
+                    <label for="t-corpo">Texto completo</label>
+                    <textarea id="t-corpo" name="corpo" rows="9" required></textarea>
+                    <span class="campo__ajuda">Cada linha é um verso. Uma linha em branco separa as estrofes.</span>
+                </div>
+
+                <button type="submit" class="button">Gerar código</button>
+
+            </form>
+
+            <div class="admin__saida cartao" hidden>
+                <h3>Código gerado</h3>
+                <p>
+                    Abra <code>js/dados.js</code> e cole dentro da lista <code>TEXTOS</code>,
+                    depois da última chave <code>}</code> e de uma vírgula.
+                </p>
+                <pre><code></code></pre>
+                <button type="button" class="button button--sm" data-copiar>Copiar código</button>
+                <span class="admin__copiado" role="status"></span>
+            </div>
+
+        </section>
+
+
+        <!-- VÍDEOS -->
+        <section class="admin__painel" id="painel-videos" role="tabpanel" aria-labelledby="aba-videos" hidden>
+
+            <form class="formulario cartao" data-gerador="video">
+
+                <h2>Novo vídeo</h2>
+
+                <div class="campo">
+                    <label for="v-titulo">Título</label>
+                    <input type="text" id="v-titulo" name="titulo" required>
+                </div>
+
+                <div class="admin__duas">
+                    <div class="campo">
+                        <label for="v-categoria">Categoria</label>
+                        <input type="text" id="v-categoria" name="categoria" placeholder="Recital ao vivo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="v-link">Link do YouTube</label>
+                        <input type="url" id="v-link" name="link" placeholder="https://www.youtube.com/watch?v=..." required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="v-descricao">Descrição</label>
+                    <input type="text" id="v-descricao" name="descricao" maxlength="140">
+                </div>
+
+                <div class="alerta alerta--erro" data-erro hidden></div>
+
+                <button type="submit" class="button">Gerar código</button>
+
+            </form>
+
+            <div class="admin__saida cartao" hidden>
+                <h3>Código gerado</h3>
+                <p>
+                    Abra <code>js/dados.js</code> e cole dentro da lista <code>VIDEOS</code>.
+                    O primeiro vídeo da lista é o que aparece em destaque na Home.
+                </p>
+                <pre><code></code></pre>
+                <button type="button" class="button button--sm" data-copiar>Copiar código</button>
+                <span class="admin__copiado" role="status"></span>
+            </div>
+
+        </section>
+
+
+        <!-- EVENTOS -->
+        <section class="admin__painel" id="painel-eventos" role="tabpanel" aria-labelledby="aba-eventos" hidden>
+
+            <form class="formulario cartao" data-gerador="evento">
+
+                <h2>Novo evento</h2>
+
+                <div class="campo">
+                    <label for="e-titulo">Título</label>
+                    <input type="text" id="e-titulo" name="titulo" required>
+                </div>
+
+                <div class="admin__duas">
+                    <div class="campo">
+                        <label for="e-tipo">Tipo</label>
+                        <select id="e-tipo" name="tipo">
+                            <option>Sarau</option>
+                            <option>Oficina</option>
+                            <option>Recital</option>
+                            <option>Lançamento</option>
+                            <option>Roda de leitura</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="e-entrada">Entrada</label>
+                        <input type="text" id="e-entrada" name="entrada" value="Gratuita">
+                    </div>
+                </div>
+
+                <div class="admin__duas">
+                    <div class="campo">
+                        <label for="e-data">Data</label>
+                        <input type="date" id="e-data" name="data" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="e-horario">Horário</label>
+                        <input type="text" id="e-horario" name="horario" placeholder="16h" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="e-local">Local</label>
+                    <input type="text" id="e-local" name="local" required>
+                </div>
+
+                <div class="campo">
+                    <label for="e-resumo">Resumo para o cartão</label>
+                    <input type="text" id="e-resumo" name="resumo" maxlength="120" required>
+                </div>
+
+                <div class="campo">
+                    <label for="e-descricao">Descrição completa</label>
+                    <textarea id="e-descricao" name="descricao" rows="6" required></textarea>
+                    <span class="campo__ajuda">Uma linha em branco separa os parágrafos.</span>
+                </div>
+
+                <div class="campo">
+                    <label for="e-link">Link de inscrição <span class="campo__opcional">(opcional)</span></label>
+                    <input type="url" id="e-link" name="link">
+                </div>
+
+                <button type="submit" class="button">Gerar código</button>
+
+            </form>
+
+            <div class="admin__saida cartao" hidden>
+                <h3>Código gerado</h3>
+                <p>
+                    Abra <code>js/dados-eventos.js</code> e cole dentro da lista <code>EVENTOS</code>.
+                    Depois do evento, a página o move sozinha para o histórico.
+                    Para a galeria, preencha <code>fotos</code> com o caminho das imagens.
+                </p>
+                <pre><code></code></pre>
+                <button type="button" class="button button--sm" data-copiar>Copiar código</button>
+                <span class="admin__copiado" role="status"></span>
+            </div>
+
+        </section>
+
+
+        <!-- DEPOIMENTOS: MODERAÇÃO -->
+        <section class="admin__painel" id="painel-depoimentos" role="tabpanel" aria-labelledby="aba-depoimentos" hidden>
+
+            <div class="cartao">
+                <h2>Moderação de depoimentos</h2>
+                <p class="admin__ajuda">
+                    Depoimentos enviados em <a href="depoimentos.html#enviar">depoimentos.html</a>
+                    neste navegador. Só os aprovados aparecem no site.
+                </p>
+
+                <div class="admin__fila" id="fila-depoimentos"></div>
+            </div>
+
+        </section>
+
+
+        <!-- REQUISITOS PARA A SPRINT 3 -->
+        <details class="admin__requisitos cartao">
+
+            <summary>Requisitos do painel de verdade (Sprint 3)</summary>
+
+            <ul>
+                <li>Uma única usuária (a autora), com login por e-mail e senha e sessão protegida.</li>
+                <li>Cadastrar, editar, ocultar e excluir textos, vídeos e eventos, sem mexer em código.</li>
+                <li>Enviar fotos para a galeria dos eventos, com legenda.</li>
+                <li>Fila de moderação: aprovar, recusar ou excluir depoimentos, guardando a data do consentimento.</li>
+                <li>Editar os números de impacto da Home.</li>
+                <li>Atender a LGPD: excluir os dados de quem pedir e não guardar mais do que o necessário.</li>
+                <li>Funcionar bem no celular e ser simples o bastante para a autora usar sozinha.</li>
+            </ul>
+
+        </details>
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="container footer__bottom">
+            <span>Painel da autora · protótipo da Sprint 2</span>
+            <span><a href="privacidade.html" class="footer__privacidade">Política de privacidade</a></span>
+        </div>
+    </footer>
+
+
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

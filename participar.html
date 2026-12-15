@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Fale com o Blog Dêlírios: dúvidas, convites, parcerias e formas de participar.">
+
+    <title>Participar e contato | Blog Dêlírios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/contato.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+
+        <div class="container topbar__content">
+
+            <a class="brand" href="index.html">
+                <span class="brand__name">Blog Dêlírios</span>
+                <span class="brand__byline">POR VALÉRIA GOMES</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="navigation">
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="depoimentos.html">Depoimentos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html" class="navigation__donate">Apoio</a>
+            </nav>
+
+            <a href="participar.html" class="button button--header">
+                Participar
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="pagina-topo container">
+
+            <a href="index.html" class="voltar">&larr; Voltar ao início</a>
+
+            <p class="section-kicker">Participe</p>
+
+            <h1>Vamos <em>conversar?</em></h1>
+
+            <p class="section-lead">
+                Dúvidas, convites para saraus, parcerias ou só vontade de dizer oi.
+                Escreva para o Blog Dêlírios.
+            </p>
+
+        </section>
+
+
+        <section class="bloco container" id="contato" aria-label="Contato">
+
+            <div class="contato">
+
+                <div class="contato__texto">
+
+                    <p class="section-kicker">Fale com a gente</p>
+
+                    <h2>Toda mensagem <em>é lida.</em></h2>
+
+                    <p>
+                        Escreva pelo formulário ou procure o Blog Dêlírios
+                        nos canais abaixo. A equipe responde assim que possível.
+                    </p>
+
+                    <p class="alerta" id="aviso-exemplo" hidden>
+                        <strong>Dados de exemplo.</strong> O e-mail e as redes abaixo
+                        são provisórios e serão trocados pelos reais.
+                    </p>
+
+                    <ul class="canais" id="lista-canais"></ul>
+
+                    <div class="contato__outras">
+
+                        <h3>Outras formas de participar</h3>
+
+                        <ul>
+                            <li>Ir aos <a href="eventos.html" class="link-texto">saraus e eventos</a></li>
+                            <li>Deixar um <a href="depoimentos.html#enviar" class="link-texto">depoimento</a></li>
+                            <li>Conhecer e divulgar o <a href="projeto-social.html" class="link-texto">projeto social</a></li>
+                            <li>Compartilhar as publicações com quem você gosta</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <form class="formulario cartao" id="form-contato" novalidate>
+
+                    <div class="campo">
+                        <label for="ct-nome">Seu nome</label>
+                        <input type="text" id="ct-nome" name="nome" maxlength="80" autocomplete="name" aria-describedby="erro-ct-nome" required>
+                        <span class="campo__erro" id="erro-ct-nome" role="alert"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ct-email">Seu e-mail</label>
+                        <input type="email" id="ct-email" name="email" maxlength="120" autocomplete="email" aria-describedby="erro-ct-email" required>
+                        <span class="campo__erro" id="erro-ct-email" role="alert"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ct-assunto">Assunto</label>
+                        <select id="ct-assunto" name="assunto" aria-describedby="erro-ct-assunto" required>
+                            <option value="">Escolha um assunto</option>
+                            <option value="duvida">Dúvida</option>
+                            <option value="convite">Convite para evento ou sarau</option>
+                            <option value="parceria">Parceria</option>
+                            <option value="projeto-social">Projeto social</option>
+                            <option value="imprensa">Imprensa</option>
+                            <option value="outro">Outro assunto</option>
+                        </select>
+                        <span class="campo__erro" id="erro-ct-assunto" role="alert"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ct-mensagem">Mensagem</label>
+                        <textarea id="ct-mensagem" name="mensagem" maxlength="1000" aria-describedby="ajuda-ct-mensagem erro-ct-mensagem" required></textarea>
+                        <span class="campo__ajuda" id="ajuda-ct-mensagem">
+                            De 10 a 1000 caracteres. <span id="contador-mensagem">0 / 1000</span>
+                        </span>
+                        <span class="campo__erro" id="erro-ct-mensagem" role="alert"></span>
+                    </div>
+
+                    <!-- Armadilha para robôs: não preencher -->
+                    <div class="campo campo--armadilha" aria-hidden="true">
+                        <label for="ct-site">Deixe este campo em branco</label>
+                        <input type="text" id="ct-site" name="site" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- AVISO DE CONSENTIMENTO (LGPD) -->
+                    <div class="consentimento">
+                        <label class="consentimento__linha">
+                            <input type="checkbox" name="consentimento" aria-describedby="erro-ct-consentimento" required>
+                            <span>
+                                Autorizo o uso do meu nome, do meu e-mail e da minha mensagem para que
+                                a equipe do Blog Dêlírios possa me responder, e concordo com o
+                                tratamento dos meus dados conforme a
+                                <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+                            </span>
+                        </label>
+                        <p class="consentimento__nota">
+                            Você pode pedir a exclusão dos seus dados a qualquer momento.
+                        </p>
+                        <span class="campo__erro consentimento__nota" id="erro-ct-consentimento" role="alert"></span>
+                    </div>
+
+                    <div class="alerta" id="retorno-contato" role="status" hidden></div>
+
+                    <button type="submit" class="button">Enviar mensagem</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer" id="participar">
+
+        <div class="container footer__content">
+
+            <div>
+
+                <a class="brand brand--footer" href="index.html">
+
+                    <span class="brand__name">
+                        Blog Dêlírios
+                    </span>
+
+                    <span class="brand__byline">
+                        POR VALÉRIA GOMES
+                    </span>
+
+                </a>
+
+                <p class="footer__phrase">
+                    Literatura para pensar,<br>
+                    sentir e transbordar.
+                </p>
+
+            </div>
+
+            <div class="footer__links">
+
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html">Apoio</a>
+                <a href="depoimentos.html">Depoimentos</a>
+
+            </div>
+
+            <div class="footer__contact">
+
+                <span>Vamos conversar?</span>
+
+                <a href="participar.html">
+                    Entre em contato
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer__bottom">
+
+            <span>
+                © 2026 Blog Dêlírios por Valéria Gomes.
+                Todos os direitos reservados.
+                <a href="privacidade.html" class="footer__privacidade">Política de privacidade</a>
+            </span>
+
+            <span>
+                Feito com propósito e palavras.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/dados-contato.js"></script>
+    <script src="js/contato.js"></script>
+
+</body>
+
+</html>

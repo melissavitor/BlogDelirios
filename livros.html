@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Conheça os e-books de Valéria Gomes e compre pela Amazon.">
+
+    <title>Livros | Blog Dêlírios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/livros.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+
+        <div class="container topbar__content">
+
+            <a class="brand" href="index.html">
+                <span class="brand__name">Blog Dêlírios</span>
+                <span class="brand__byline">POR VALÉRIA GOMES</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="navigation">
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html" aria-current="page">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="depoimentos.html">Depoimentos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html" class="navigation__donate">Apoio</a>
+            </nav>
+
+            <a href="participar.html" class="button button--header">
+                Participar
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="pagina-topo container">
+
+            <a href="index.html" class="voltar">&larr; Voltar ao início</a>
+
+            <p class="section-kicker">Para guardar perto</p>
+
+            <h1>Livros para <em>levar com você.</em></h1>
+
+            <p class="section-lead">
+                E-books autorais de Valéria Gomes, com compra pela Amazon.
+                Escolha o seu e continue a leitura onde preferir.
+            </p>
+
+        </section>
+
+
+        <!-- VITRINE (montada por js/livros.js) -->
+        <section class="bloco container" aria-label="Livros disponíveis">
+
+            <div class="livros-grade" id="lista-livros"></div>
+
+        </section>
+
+
+        <!-- COMO COMPRAR -->
+        <section class="bloco bloco--faixa" aria-labelledby="titulo-comprar">
+
+            <div class="container">
+
+                <div class="bloco__cab">
+                    <h2 id="titulo-comprar">Como <em>comprar</em></h2>
+                    <p>A compra é feita direto no site da Amazon.</p>
+                </div>
+
+                <div class="passos">
+
+                    <article class="cartao passo">
+                        <span class="passo__numero" aria-hidden="true">1</span>
+                        <h3>Escolha o livro</h3>
+                        <p>Veja a sinopse, o formato e o preço de cada título nesta página.</p>
+                    </article>
+
+                    <article class="cartao passo">
+                        <span class="passo__numero" aria-hidden="true">2</span>
+                        <h3>Compre na Amazon</h3>
+                        <p>O botão leva até a página do livro. O pagamento e a entrega do e-book são feitos pela própria Amazon.</p>
+                    </article>
+
+                    <article class="cartao passo">
+                        <span class="passo__numero" aria-hidden="true">3</span>
+                        <h3>Leia onde quiser</h3>
+                        <p>Leia no seu Kindle ou no aplicativo Kindle, no celular ou no tablet.</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer" id="participar">
+
+        <div class="container footer__content">
+
+            <div>
+
+                <a class="brand brand--footer" href="index.html">
+
+                    <span class="brand__name">
+                        Blog Dêlírios
+                    </span>
+
+                    <span class="brand__byline">
+                        POR VALÉRIA GOMES
+                    </span>
+
+                </a>
+
+                <p class="footer__phrase">
+                    Literatura para pensar,<br>
+                    sentir e transbordar.
+                </p>
+
+            </div>
+
+            <div class="footer__links">
+
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html">Apoio</a>
+                <a href="depoimentos.html">Depoimentos</a>
+
+            </div>
+
+            <div class="footer__contact">
+
+                <span>Vamos conversar?</span>
+
+                <a href="participar.html">
+                    Entre em contato
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer__bottom">
+
+            <span>
+                © 2026 Blog Dêlírios por Valéria Gomes.
+                Todos os direitos reservados.
+                <a href="privacidade.html" class="footer__privacidade">Política de privacidade</a>
+            </span>
+
+            <span>
+                Feito com propósito e palavras.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/dados-livros.js"></script>
+    <script src="js/livros.js"></script>
+
+</body>
+
+</html>

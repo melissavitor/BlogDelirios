@@ -1,0 +1,148 @@
+/* =====================================================
+   BLOG DÊLÍRIOS - CONTATO (participar.html)
+   Usa os pedaços compartilhados de paginas.css.
+   ===================================================== */
+
+.contato {
+    display: grid;
+
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 56px;
+}
+
+.contato__texto h2 {
+    margin: 8px 0 16px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+.contato__texto h2 em {
+    color: var(--color-pink);
+}
+
+.contato__texto > p {
+    color: var(--color-ink);
+    font-size: 16px;
+}
+
+.contato__texto .section-kicker {
+    font-size: 11px;
+}
+
+
+/* CANAIS */
+
+.canais {
+    display: grid;
+
+    gap: 0;
+
+    margin: 24px 0 14px;
+
+    list-style: none;
+}
+
+.canal {
+    display: flex;
+
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+
+    padding: 14px 0;
+
+    border-top: 1px solid var(--color-line);
+}
+
+.canal:last-child {
+    border-bottom: 1px solid var(--color-line);
+}
+
+.canal__rotulo {
+    color: var(--color-pink);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.canal__link {
+    color: var(--color-purple-dark);
+
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+a.canal__link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a.canal__link:hover {
+    color: var(--color-pink);
+}
+
+#aviso-exemplo {
+    margin: 16px 0 8px;
+}
+
+
+/* OUTRAS FORMAS DE PARTICIPAR */
+
+.contato__outras {
+    margin-top: 30px;
+}
+
+.contato__outras h3 {
+    margin-bottom: 10px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.contato__outras ul {
+    list-style: none;
+}
+
+.contato__outras li {
+    position: relative;
+
+    padding-left: 24px;
+
+    color: var(--color-ink);
+    font-size: 15px;
+}
+
+.contato__outras li + li {
+    margin-top: 6px;
+}
+
+.contato__outras li::before {
+    content: "✿";
+
+    position: absolute;
+    left: 0;
+
+    color: var(--color-pink);
+}
+
+
+@media (max-width: 980px) {
+
+    .contato {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+}
