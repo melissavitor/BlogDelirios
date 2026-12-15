@@ -1,0 +1,269 @@
+/* =====================================================
+   BLOG DELÍRIOS - PAINEL DA AUTORA (PROTÓTIPO)
+   ===================================================== */
+
+.admin-topo {
+    min-height: 78px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    border-bottom: 1px solid var(--color-line);
+}
+
+.admin {
+    padding-bottom: 80px;
+}
+
+.admin .alerta {
+    margin-top: 22px;
+}
+
+.admin__abas {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 28px 0 22px;
+}
+
+.admin__abas button {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 0 22px;
+
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-pill);
+
+    background: var(--color-paper);
+    color: var(--color-purple-dark);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 180ms ease;
+}
+
+.admin__abas button:hover {
+    background: var(--color-pink-soft);
+}
+
+.admin__abas button[aria-selected="true"] {
+    border-color: var(--color-purple-dark);
+
+    background: var(--color-purple-dark);
+    color: #fff;
+}
+
+.admin__contagem {
+    min-width: 22px;
+
+    padding: 1px 7px;
+
+    border-radius: var(--radius-pill);
+
+    background: var(--color-gold);
+    color: var(--color-ink);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.admin__painel {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.admin__painel[hidden] {
+    display: none;
+}
+
+#painel-depoimentos {
+    grid-template-columns: 1fr;
+}
+
+.admin__painel h2,
+.admin__saida h3 {
+    margin-bottom: 4px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-weight: 400;
+}
+
+.admin__painel h2 {
+    font-size: 28px;
+}
+
+.admin__saida h3 {
+    font-size: 22px;
+}
+
+.admin__duas {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.admin__saida {
+    position: sticky;
+    top: 16px;
+}
+
+.admin__saida[hidden] {
+    display: none;
+}
+
+.admin__saida p,
+.admin__ajuda {
+    margin: 6px 0 12px;
+
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.admin__ajuda a {
+    text-decoration: underline;
+}
+
+.admin__saida code {
+    font-size: 12.5px;
+}
+
+.admin__saida pre {
+    max-height: 340px;
+
+    margin-bottom: 14px;
+    padding: 14px;
+
+    overflow: auto;
+
+    border-radius: 12px;
+
+    background: var(--color-ink);
+    color: #FCE9E5;
+
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.admin__copiado {
+    margin-left: 10px;
+
+    color: #2F5B2A;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin__fila {
+    display: grid;
+
+    gap: 14px;
+}
+
+.fila-item {
+    padding: 18px;
+
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+
+    background: #fff;
+}
+
+.fila-item__topo {
+    display: flex;
+
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+}
+
+.fila-item__topo span {
+    color: #8A6A93;
+}
+
+.fila-item__texto {
+    margin-bottom: 14px;
+
+    color: var(--color-ink);
+
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.fila-item__acoes {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fila-item__acoes .button {
+    cursor: pointer;
+}
+
+.admin__requisitos {
+    margin-top: 40px;
+}
+
+.admin__requisitos summary {
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.admin__requisitos ul {
+    margin: 14px 0 0 20px;
+
+    color: var(--color-ink);
+    font-size: 14px;
+}
+
+.admin__requisitos li + li {
+    margin-top: 6px;
+}
+
+@media (max-width: 980px) {
+
+    .admin__painel {
+        grid-template-columns: 1fr;
+    }
+
+    .admin__saida {
+        position: static;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .admin__duas {
+        grid-template-columns: 1fr;
+    }
+
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="O que a comunidade diz sobre o Blog Dêlírios. Leia depoimentos e envie o seu.">
+
+    <title>Depoimentos | Blog Dêlírios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/depoimentos.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+
+        <div class="container topbar__content">
+
+            <a class="brand" href="index.html">
+                <span class="brand__name">Blog Dêlírios</span>
+                <span class="brand__byline">POR VALÉRIA GOMES</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="navigation">
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="depoimentos.html" aria-current="page">Depoimentos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html" class="navigation__donate">Apoio</a>
+            </nav>
+
+            <a href="participar.html" class="button button--header">
+                Participar
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="pagina-topo container">
+
+            <a href="index.html" class="voltar">&larr; Voltar ao início</a>
+
+            <p class="section-kicker">Vozes da comunidade</p>
+
+            <h1>Quem passa por aqui <em>deixa palavras.</em></h1>
+
+            <p class="section-lead">
+                Relatos de leitoras, leitores e participantes dos encontros.
+            </p>
+
+        </section>
+
+
+        <!-- DEPOIMENTOS APROVADOS (montados por js/depoimentos.js) -->
+        <section class="bloco container" aria-label="Depoimentos">
+
+            <div class="depoimentos-grade" id="lista-depoimentos"></div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO -->
+        <section class="bloco bloco--faixa" id="enviar" aria-labelledby="titulo-enviar">
+
+            <div class="container enviar">
+
+                <div class="enviar__texto">
+
+                    <p class="section-kicker">Participe</p>
+
+                    <h2 id="titulo-enviar">Deixe o seu <em>depoimento</em></h2>
+
+                    <p>
+                        Conte como a literatura, um sarau ou o projeto tocou você.
+                        Todo depoimento é lido pela Valéria antes de ser publicado,
+                        e você pode pedir a retirada do seu a qualquer momento.
+                    </p>
+
+                    <p class="enviar__nota">
+                        Para proteger quem participa do projeto social,
+                        não publicamos relatos pessoais de mulheres apoiadas.
+                    </p>
+
+                </div>
+
+                <form class="formulario cartao" id="form-depoimento" novalidate>
+
+                    <div class="campo">
+                        <label for="dep-nome">Nome ou como quer ser identificada</label>
+                        <input type="text" id="dep-nome" name="nome" maxlength="60" autocomplete="name" aria-describedby="erro-nome" required>
+                        <span class="campo__erro" id="erro-nome" role="alert"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dep-relacao">Sua relação com o Blog</label>
+                        <select id="dep-relacao" name="relacao" aria-describedby="erro-relacao" required>
+                            <option value="">Escolha uma opção</option>
+                            <option>Leitora ou leitor</option>
+                            <option>Participante de sarau</option>
+                            <option>Apoiadora ou apoiador do projeto</option>
+                            <option>Outra relação</option>
+                        </select>
+                        <span class="campo__erro" id="erro-relacao" role="alert"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dep-texto">Seu depoimento</label>
+                        <textarea id="dep-texto" name="texto" maxlength="600" aria-describedby="ajuda-texto erro-texto" required></textarea>
+                        <span class="campo__ajuda" id="ajuda-texto">
+                            De 20 a 600 caracteres. <span id="contador-texto">0 / 600</span>
+                        </span>
+                        <span class="campo__erro" id="erro-texto" role="alert"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dep-email">E-mail <span class="campo__opcional">(opcional)</span></label>
+                        <input type="email" id="dep-email" name="email" maxlength="120" autocomplete="email" aria-describedby="ajuda-email erro-email">
+                        <span class="campo__ajuda" id="ajuda-email">
+                            Não aparece no site. Só usamos se a Valéria precisar confirmar o depoimento com você.
+                        </span>
+                        <span class="campo__erro" id="erro-email" role="alert"></span>
+                    </div>
+
+                    <!-- Armadilha para robôs: não preencher -->
+                    <div class="campo campo--armadilha" aria-hidden="true">
+                        <label for="dep-site">Deixe este campo em branco</label>
+                        <input type="text" id="dep-site" name="site" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- AVISO DE CONSENTIMENTO (LGPD) — copie este bloco em outros formulários -->
+                    <div class="consentimento">
+                        <label class="consentimento__linha">
+                            <input type="checkbox" name="consentimento" aria-describedby="erro-consentimento" required>
+                            <span>
+                                Autorizo que meu nome, minha relação com o Blog e o texto acima sejam
+                                publicados no site depois da aprovação da autora, e concordo com o
+                                tratamento dos meus dados conforme a
+                                <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+                            </span>
+                        </label>
+                        <p class="consentimento__nota">
+                            Você pode retirar a autorização e pedir a exclusão a qualquer momento.
+                        </p>
+                        <span class="campo__erro consentimento__nota" id="erro-consentimento" role="alert"></span>
+                    </div>
+
+                    <div class="alerta" id="retorno-depoimento" role="status" hidden></div>
+
+                    <button type="submit" class="button">Enviar depoimento</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer" id="participar">
+
+        <div class="container footer__content">
+
+            <div>
+
+                <a class="brand brand--footer" href="index.html">
+
+                    <span class="brand__name">
+                        Blog Dêlírios
+                    </span>
+
+                    <span class="brand__byline">
+                        POR VALÉRIA GOMES
+                    </span>
+
+                </a>
+
+                <p class="footer__phrase">
+                    Literatura para pensar,<br>
+                    sentir e transbordar.
+                </p>
+
+            </div>
+
+            <div class="footer__links">
+
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html">Apoio</a>
+                <a href="depoimentos.html">Depoimentos</a>
+
+            </div>
+
+            <div class="footer__contact">
+
+                <span>Vamos conversar?</span>
+
+                <a href="participar.html">
+                    Entre em contato
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer__bottom">
+
+            <span>
+                © 2026 Blog Dêlírios por Valéria Gomes.
+                Todos os direitos reservados.
+                <a href="privacidade.html" class="footer__privacidade">Política de privacidade</a>
+            </span>
+
+            <span>
+                Feito com propósito e palavras.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/dados-depoimentos.js"></script>
+    <script src="js/depoimentos.js"></script>
+
+</body>
+
+</html>

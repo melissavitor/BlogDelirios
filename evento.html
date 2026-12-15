@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Detalhes de um evento do Blog Dêlírios.">
+
+    <title>Evento | Blog Dêlírios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/eventos.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+
+        <div class="container topbar__content">
+
+            <a class="brand" href="index.html">
+                <span class="brand__name">Blog Dêlírios</span>
+                <span class="brand__byline">POR VALÉRIA GOMES</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+            <label for="menu-toggle" class="menu-button" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="navigation">
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html" aria-current="page">Eventos</a>
+                <a href="depoimentos.html">Depoimentos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html" class="navigation__donate">Apoio</a>
+            </nav>
+
+            <a href="participar.html" class="button button--header">
+                Participar
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Página única para todos os eventos: evento.html?evento=nome-do-evento -->
+        <article class="evento container" id="evento-detalhe">
+
+            <a href="eventos.html" class="voltar">&larr; Todos os eventos</a>
+
+            <header class="evento__topo">
+                <p class="section-kicker" id="evento-tipo"></p>
+                <h1 id="evento-titulo"></h1>
+            </header>
+
+            <div class="evento__grade">
+
+                <div class="evento__texto prosa-evento" id="evento-texto"></div>
+
+                <aside class="evento__lateral cartao" aria-label="Informações do evento">
+
+                    <dl class="evento-fatos" id="evento-fatos"></dl>
+
+                    <p class="alerta" id="evento-passado" hidden>
+                        <strong>Este evento já aconteceu.</strong>
+                        Veja as fotos logo abaixo.
+                    </p>
+
+                    <div class="evento__acoes" id="evento-acoes"></div>
+
+                </aside>
+
+            </div>
+
+            <section class="evento__galeria" id="evento-galeria" hidden>
+                <h2>Galeria do evento</h2>
+                <div class="galeria"></div>
+            </section>
+
+        </article>
+
+    </main>
+
+
+    <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+        <button type="button" class="lightbox__fechar" aria-label="Fechar">&times;</button>
+        <figure>
+            <img src="" alt="">
+            <figcaption></figcaption>
+        </figure>
+    </dialog>
+
+
+    <!-- RODAPÉ -->
+    <footer class="footer" id="participar">
+
+        <div class="container footer__content">
+
+            <div>
+
+                <a class="brand brand--footer" href="index.html">
+
+                    <span class="brand__name">
+                        Blog Dêlírios
+                    </span>
+
+                    <span class="brand__byline">
+                        POR VALÉRIA GOMES
+                    </span>
+
+                </a>
+
+                <p class="footer__phrase">
+                    Literatura para pensar,<br>
+                    sentir e transbordar.
+                </p>
+
+            </div>
+
+            <div class="footer__links">
+
+                <a href="sobre.html">Sobre</a>
+                <a href="publicacoes.html">Publicações</a>
+                <a href="livros.html">Livros</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="projeto-social.html">Projeto Social</a>
+                <a href="equipe.html">Equipe</a>
+                <a href="apoio.html">Apoio</a>
+                <a href="depoimentos.html">Depoimentos</a>
+
+            </div>
+
+            <div class="footer__contact">
+
+                <span>Vamos conversar?</span>
+
+                <a href="participar.html">
+                    Entre em contato
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer__bottom">
+
+            <span>
+                © 2026 Blog Dêlírios por Valéria Gomes.
+                Todos os direitos reservados.
+                <a href="privacidade.html" class="footer__privacidade">Política de privacidade</a>
+            </span>
+
+            <span>
+                Feito com propósito e palavras.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/dados-eventos.js"></script>
+    <script src="js/eventos.js"></script>
+
+</body>
+
+</html>

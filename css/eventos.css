@@ -1,0 +1,524 @@
+/* =====================================================
+   BLOG DELÍRIOS - EVENTOS, HISTÓRICO E GALERIA
+   ===================================================== */
+
+
+/* 1. PRÓXIMOS EVENTOS */
+
+.eventos-lista {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.evento-card {
+    display: flex;
+
+    flex-direction: column;
+    gap: 16px;
+}
+
+.evento-card__data {
+    align-self: flex-start;
+
+    min-width: 72px;
+
+    padding: 10px 14px 8px;
+
+    border-radius: 14px;
+
+    background: var(--color-purple-dark);
+    color: #fff;
+
+    text-align: center;
+}
+
+.evento-card__dia {
+    display: block;
+
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1;
+}
+
+.evento-card__mes {
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--color-pink-soft);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.evento-card__corpo {
+    display: flex;
+
+    flex: 1;
+    flex-direction: column;
+}
+
+.evento-selos {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-bottom: 10px;
+}
+
+.evento-card h3 {
+    margin-bottom: 6px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.evento-card__meta {
+    color: #8A6A93;
+    font-size: 12px;
+}
+
+.evento-card__resumo {
+    flex: 1;
+
+    margin-top: 10px;
+
+    color: var(--color-muted);
+
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.evento-card__link {
+    margin-top: 16px;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--color-line);
+
+    color: var(--color-purple);
+
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.evento-card__link::after {
+    content: " →";
+}
+
+
+/* 2. HISTÓRICO */
+
+.historico {
+    display: grid;
+
+    gap: 28px;
+}
+
+.historico__ano h3 {
+    margin-bottom: 10px;
+
+    color: var(--color-gold);
+
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.historico__lista {
+    list-style: none;
+
+    border-top: 1px solid var(--color-line);
+}
+
+.historico__item {
+    display: grid;
+
+    grid-template-columns: 76px 1fr auto;
+    align-items: center;
+    gap: 18px;
+
+    padding: 16px 4px;
+
+    border-bottom: 1px solid var(--color-line);
+}
+
+.historico__data {
+    color: var(--color-pink);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.historico__texto {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.historico__titulo {
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.25;
+}
+
+.historico__titulo:hover {
+    color: var(--color-pink);
+}
+
+.historico__detalhe,
+.historico__fotos {
+    color: #8A6A93;
+    font-size: 12px;
+}
+
+
+/* 3. GALERIA */
+
+.galeria {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.galeria__item {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background: var(--color-paper);
+}
+
+.galeria__botao,
+.galeria__vazio {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.galeria__botao {
+    padding: 0;
+
+    border: 0;
+
+    background: none;
+
+    cursor: zoom-in;
+}
+
+.galeria__botao img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 400ms ease;
+}
+
+.galeria__botao:hover img {
+    transform: scale(1.04);
+}
+
+.galeria__botao:focus-visible {
+    outline: 3px solid var(--color-pink);
+    outline-offset: -4px;
+}
+
+.galeria__vazio {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    background:
+        radial-gradient(circle at 70% 25%, rgba(255, 255, 255, 0.5), transparent 45%),
+        linear-gradient(145deg, var(--color-pink-soft), var(--color-blush));
+}
+
+.galeria__item:nth-child(3n + 2) .galeria__vazio {
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 45%),
+        linear-gradient(145deg, #E7D2E9, var(--color-pink-soft));
+}
+
+.galeria__item:nth-child(3n) .galeria__vazio {
+    background:
+        radial-gradient(circle at 60% 30%, rgba(255, 255, 255, 0.4), transparent 45%),
+        linear-gradient(145deg, #F8E4BD, var(--color-blush));
+}
+
+.galeria__flor {
+    color: var(--color-pink);
+
+    font-size: 34px;
+    line-height: 1;
+}
+
+.galeria__aviso {
+    color: var(--color-muted);
+
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.galeria__item figcaption {
+    padding: 8px 12px 10px;
+
+    color: var(--color-muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* 4. FOTO AMPLIADA */
+
+.lightbox {
+    width: min(92vw, 980px);
+
+    padding: 14px;
+
+    border: 0;
+    border-radius: 18px;
+
+    background: var(--color-paper);
+}
+
+.lightbox::backdrop {
+    background: rgba(46, 26, 54, 0.82);
+}
+
+.lightbox img {
+    width: 100%;
+    max-height: 74vh;
+
+    display: block;
+
+    border-radius: 10px;
+
+    object-fit: contain;
+}
+
+.lightbox figcaption {
+    padding-top: 10px;
+
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.lightbox__fechar {
+    position: absolute;
+
+    top: 10px;
+    right: 14px;
+    z-index: 1;
+
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: var(--color-purple-dark);
+    color: #fff;
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+/* 5. PÁGINA DE DETALHE */
+
+.evento {
+    padding-top: 40px;
+    padding-bottom: 90px;
+}
+
+.evento__topo h1 {
+    margin: 8px 0 30px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.evento__grade {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 40px;
+}
+
+.prosa-evento p {
+    color: var(--color-ink);
+
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.prosa-evento p + p {
+    margin-top: 16px;
+}
+
+.evento__lateral {
+    display: grid;
+
+    gap: 18px;
+}
+
+.evento-fatos {
+    display: grid;
+
+    gap: 14px;
+}
+
+.evento-fatos__item dt {
+    color: var(--color-pink);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.evento-fatos__item dd {
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.evento__acoes {
+    display: grid;
+
+    gap: 10px;
+}
+
+.evento__acoes:empty {
+    display: none;
+}
+
+.evento__acoes .button {
+    width: 100%;
+
+    cursor: pointer;
+}
+
+.evento__galeria {
+    margin-top: 64px;
+    padding-top: 40px;
+
+    border-top: 1px solid var(--color-line);
+}
+
+.evento__galeria[hidden] {
+    display: none;
+}
+
+.evento__galeria h2 {
+    margin-bottom: 22px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.evento-vazio {
+    padding: 70px 0;
+
+    text-align: center;
+}
+
+.evento-vazio h1 {
+    margin-bottom: 12px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 400;
+}
+
+.evento-vazio p {
+    margin-bottom: 24px;
+
+    color: var(--color-muted);
+}
+
+
+/* 6. RESPONSIVIDADE */
+
+@media (max-width: 980px) {
+
+    .eventos-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .galeria {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .evento__grade {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .eventos-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .historico__item {
+        grid-template-columns: 60px 1fr;
+        gap: 4px 12px;
+    }
+
+    .historico__fotos {
+        grid-column: 2;
+    }
+
+}

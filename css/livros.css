@@ -1,0 +1,259 @@
+/* =====================================================
+   BLOG DÊLÍRIOS - LIVROS
+   Usa os pedaços compartilhados de paginas.css.
+   ===================================================== */
+
+
+/* 1. VITRINE */
+
+.livros-grade {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.livro {
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 0;
+
+    overflow: hidden;
+}
+
+.livro__vitrine {
+    display: flex;
+
+    justify-content: center;
+    padding: 32px 24px 28px;
+
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(255, 250, 246, 0.9), transparent 70%),
+        var(--color-pink-soft);
+}
+
+.livro__corpo {
+    display: flex;
+
+    flex: 1;
+    flex-direction: column;
+
+    padding: 22px 24px 24px;
+}
+
+.livro__selos {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-bottom: 10px;
+}
+
+.livro__corpo h3 {
+    margin-bottom: 8px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.livro__sinopse {
+    flex: 1;
+
+    color: var(--color-muted);
+
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.livro__formatos {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 16px;
+
+    list-style: none;
+}
+
+.livro__formatos li {
+    padding: 3px 11px;
+
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+
+    color: var(--color-purple-dark);
+
+    font-size: 12px;
+}
+
+.livro__preco {
+    margin: 14px 0 16px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.livro__acoes {
+    display: flex;
+
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.livro__breve {
+    padding: 9px 16px;
+
+    border: 1px dashed var(--color-line);
+    border-radius: var(--radius-pill);
+
+    color: var(--color-muted);
+
+    font-size: 12.5px;
+}
+
+
+/* 2. CAPAS (desenhadas com CSS enquanto não há imagem real) */
+
+.capa {
+    position: relative;
+
+    display: flex;
+
+    width: 168px;
+    aspect-ratio: 2 / 3;
+
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 20px 16px 16px 22px;
+
+    border-radius: 3px 10px 10px 3px;
+
+    box-shadow:
+        -7px 10px 20px rgba(79, 42, 92, 0.3),
+        inset 5px 0 0 rgba(255, 255, 255, 0.16);
+
+    color: #fff;
+}
+
+.capa--1 {
+    background: linear-gradient(160deg, #6B3F74, #4F2A5C);
+}
+
+.capa--2 {
+    background: linear-gradient(160deg, #C9492F, #9E3624);
+}
+
+.capa--3 {
+    background: linear-gradient(160deg, #0F7A85, #0B5560);
+}
+
+.capa__flor {
+    color: var(--color-gold);
+
+    font-size: 26px;
+    line-height: 1;
+}
+
+.capa__titulo {
+    font-family: var(--font-display);
+    font-size: 23px;
+    line-height: 1.08;
+}
+
+.capa__autora {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.capa--imagem {
+    padding: 0;
+
+    height: auto;
+
+    object-fit: cover;
+}
+
+
+/* 3. COMO COMPRAR */
+
+.passos {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.passo__numero {
+    display: inline-flex;
+
+    width: 38px;
+    height: 38px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--color-purple-dark);
+    color: #fff;
+
+    font-family: var(--font-display);
+    font-size: 20px;
+}
+
+.passo h3 {
+    margin: 14px 0 6px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.passo p {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+
+/* 4. RESPONSIVIDADE */
+
+@media (max-width: 980px) {
+
+    .livros-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .passos {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .livros-grade {
+        grid-template-columns: 1fr;
+    }
+
+}

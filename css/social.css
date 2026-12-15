@@ -1,0 +1,431 @@
+/* =====================================================
+   BLOG DÊLÍRIOS - PROJETO SOCIAL
+   Usa os pedaços compartilhados de paginas.css.
+   ===================================================== */
+
+
+/* 1. TOPO COM BOTÕES */
+
+.social-botoes {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 26px;
+}
+
+.pagina-topo .social-lead {
+    max-width: 680px;
+
+    font-size: 16px;
+}
+
+
+/* 2. MISSÃO E POR QUE EXISTE */
+
+.social-duas {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.social-bloco h2,
+.social-bloco h3 {
+    margin-bottom: 10px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.social-bloco p {
+    color: var(--color-ink);
+    font-size: 15px;
+}
+
+.social-rotulo {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--color-pink);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+
+/* 3. INICIATIVAS */
+
+.iniciativas {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.iniciativa__icone {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--color-pink);
+
+    font-size: 30px;
+    line-height: 1;
+}
+
+.iniciativa h3 {
+    margin-bottom: 8px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.iniciativa p {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+
+/* 4. IMPACTO */
+
+.impacto {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.impacto__item {
+    text-align: center;
+}
+
+.impacto__numero {
+    display: block;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 52px;
+    line-height: 1;
+}
+
+.impacto__rotulo {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.impacto__nota {
+    margin-top: 18px;
+
+    color: var(--color-muted);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* 5. FUNDO DE APOIO */
+
+.fundo {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: 40px;
+}
+
+.fundo__texto > p {
+    margin-bottom: 14px;
+
+    color: var(--color-ink);
+    font-size: 16px;
+}
+
+.fundo__texto h3 {
+    margin: 22px 0 10px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.lista-flor {
+    list-style: none;
+}
+
+.lista-flor li {
+    position: relative;
+
+    padding-left: 24px;
+
+    color: var(--color-ink);
+    font-size: 15px;
+}
+
+.lista-flor li + li {
+    margin-top: 6px;
+}
+
+.lista-flor li::before {
+    content: "✿";
+
+    position: absolute;
+    left: 0;
+
+    color: var(--color-pink);
+}
+
+.fundo__texto .button {
+    margin-top: 12px;
+}
+
+.transparencia h3 {
+    margin-bottom: 14px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.transparencia dl {
+    display: grid;
+
+    gap: 0;
+}
+
+.transparencia dt,
+.transparencia dd {
+    padding: 11px 0;
+
+    border-top: 1px solid var(--color-line);
+
+    font-size: 14px;
+}
+
+.transparencia dt {
+    color: var(--color-muted);
+}
+
+.transparencia dd {
+    margin: 0;
+
+    color: var(--color-purple-dark);
+    font-weight: 600;
+}
+
+.transparencia dd + dt {
+    margin-top: 0;
+}
+
+.transparencia__nota {
+    margin-top: 12px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid var(--color-line);
+
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+
+/* 6. PARCERIAS */
+
+.parceiros {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+.parceiro {
+    display: flex;
+
+    min-height: 96px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px dashed var(--color-line);
+    border-radius: 18px;
+
+    background: rgba(255, 250, 246, 0.6);
+    color: #8A6A93;
+
+    font-size: 13px;
+}
+
+
+/* 7. OUTRAS FORMAS DE PARTICIPAR */
+
+.participar-lista {
+    columns: 2;
+    column-gap: 40px;
+
+    margin-bottom: 24px;
+}
+
+.participar-lista li {
+    break-inside: avoid;
+}
+
+
+/* 8. AVISOS IMPORTANTES */
+
+.emergencia {
+    padding: 22px 24px;
+
+    border: 1px solid var(--color-line);
+    border-left: 6px solid var(--color-pink);
+    border-radius: 14px;
+
+    background: var(--color-paper);
+}
+
+.emergencia h2 {
+    margin-bottom: 8px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.emergencia p {
+    color: var(--color-ink);
+    font-size: 15px;
+}
+
+.emergencia__telefones {
+    display: flex;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.telefone {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 18px;
+
+    border-radius: var(--radius-pill);
+
+    background: var(--color-purple-dark);
+    color: #fff;
+
+    font-size: 14px;
+}
+
+.telefone strong {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.telefone:hover {
+    background: var(--color-purple);
+}
+
+.avisos-duas {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-top: 20px;
+}
+
+.avisos-duas h3 {
+    margin-bottom: 8px;
+
+    color: var(--color-purple-dark);
+
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.avisos-duas p {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+
+/* 9. RESPONSIVIDADE */
+
+@media (max-width: 980px) {
+
+    .iniciativas,
+    .impacto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fundo {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .social-duas,
+    .parceiros,
+    .avisos-duas {
+        grid-template-columns: 1fr;
+    }
+
+    .iniciativas {
+        grid-template-columns: 1fr;
+    }
+
+    .participar-lista {
+        columns: 1;
+    }
+
+    .impacto__numero {
+        font-size: 42px;
+    }
+
+}
+
+
+/* Aviso dentro do texto do fundo */
+.fundo__aviso {
+    margin: 18px 0 14px;
+}
