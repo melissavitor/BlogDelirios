@@ -24,67 +24,6 @@
 
 <body>
 
-    <!-- ILUSTRAÇÕES BOTÂNICAS (SVG reutilizável) -->
-    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-
-        <defs>
-            <!-- Pétala: contorno + nervura + pintas -->
-            <g id="petala" stroke-width="1.5" stroke-linejoin="round"
-               style="fill:var(--lf,none);fill-opacity:var(--lo,1);stroke:var(--ls,currentColor)">
-                <path d="M100 102C70 82 62 38 100 3c38 35 30 79 0 99z"/>
-                <path d="M100 96V22" fill="none"/>
-                <g style="fill:var(--ls,currentColor);stroke:none">
-                    <circle cx="93" cy="64" r="1.4"/>
-                    <circle cx="106" cy="54" r="1.4"/>
-                    <circle cx="97" cy="42" r="1.2"/>
-                    <circle cx="105" cy="75" r="1.2"/>
-                </g>
-            </g>
-        </defs>
-
-        <!-- Flor de lírio (vista aberta) -->
-        <symbol id="lirio" viewBox="0 0 200 200">
-            <use href="#petala" transform="rotate(0 100 100)"/>
-            <use href="#petala" transform="rotate(120 100 100)"/>
-            <use href="#petala" transform="rotate(240 100 100)"/>
-            <use href="#petala" transform="rotate(60 100 100)"/>
-            <use href="#petala" transform="rotate(180 100 100)"/>
-            <use href="#petala" transform="rotate(300 100 100)"/>
-            <circle cx="100" cy="100" r="22" style="fill:var(--lc,none);stroke:none;opacity:.55"/>
-            <g style="fill:none;stroke:var(--ls,currentColor)" stroke-width="1.1" stroke-linecap="round">
-                <path d="M100 100L82 58M100 100L92 50M100 100L108 52M100 100L119 60M100 100L76 76M100 100L124 78"/>
-            </g>
-            <g style="fill:var(--la,none);stroke:var(--ls,currentColor)" stroke-width="1">
-                <ellipse cx="82" cy="57" rx="3" ry="5.5" transform="rotate(-23 82 57)"/>
-                <ellipse cx="92" cy="49" rx="3" ry="5.5" transform="rotate(-9 92 49)"/>
-                <ellipse cx="108" cy="51" rx="3" ry="5.5" transform="rotate(9 108 51)"/>
-                <ellipse cx="119" cy="59" rx="3" ry="5.5" transform="rotate(25 119 59)"/>
-                <ellipse cx="76" cy="75" rx="3" ry="5.5" transform="rotate(-45 76 75)"/>
-                <ellipse cx="124" cy="77" rx="3" ry="5.5" transform="rotate(47 124 77)"/>
-            </g>
-        </symbol>
-
-        <!-- Lírio com haste e folhas -->
-        <symbol id="lirio-planta" viewBox="0 0 120 200">
-            <g style="fill:none;stroke:var(--ls,currentColor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M60 80C60 120 58 160 54 198"/>
-                <path d="M57 150C36 138 26 120 22 104C42 112 54 128 57 150z" style="fill:var(--lv,none)"/>
-                <path d="M58 170C80 158 92 142 98 126C76 134 62 150 58 170z" style="fill:var(--lv,none)"/>
-                <use href="#lirio" x="0" y="0" width="120" height="120"/>
-            </g>
-        </symbol>
-
-        <!-- Folhas -->
-        <symbol id="folhas" viewBox="0 0 200 110">
-            <g style="fill:var(--lv,#8F8D5E);stroke:rgba(70,70,40,.35)" stroke-width="1">
-                <path d="M6 100C30 52 92 24 190 12C158 66 84 100 6 100z"/>
-                <path d="M40 104C70 80 120 70 170 74C140 100 90 112 40 104z" opacity=".8"/>
-            </g>
-            <path d="M10 98C60 70 120 40 186 14" fill="none" stroke="rgba(70,70,40,.4)"/>
-        </symbol>
-    </svg>
-
-
     <!-- CABEÇALHO -->
     <header class="topbar">
 
@@ -137,13 +76,10 @@
                 <path d="M0 290C110 270 230 160 400 10" fill="none" stroke="#C99A50" stroke-width="1.2"/>
             </svg>
 
-            <svg class="deco deco--hero-leaf leaf" viewBox="0 0 200 110" aria-hidden="true">
-                <use href="#folhas"/>
-            </svg>
+            <img src="img/imagem3.jpg" class="deco deco--hero-leaf" alt="" aria-hidden="true">
 
             <div class="container hero__content">
 
-                <!-- TEXTO PRINCIPAL -->
                 <div class="hero__text">
 
                     <p class="hero__script">
@@ -188,9 +124,9 @@
         <!-- NÚMEROS DE IMPACTO -->
         <section class="impact-section" id="impacto">
 
-            <svg class="deco deco--imp-l lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-            <svg class="deco deco--imp-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-            <svg class="deco deco--imp-leaf leaf" viewBox="0 0 200 110" aria-hidden="true"><use href="#folhas"/></svg>
+            <img src="img/imagem3.jpg" class="deco deco--imp-l" alt="" aria-hidden="true">
+            <img src="img/imagem3.jpg" class="deco deco--imp-r" alt="" aria-hidden="true">
+            <img src="img/imagem3.jpg" class="deco deco--imp-leaf" alt="" aria-hidden="true">
 
             <div class="container">
 
@@ -208,7 +144,7 @@
 
                     <article class="impact-card impact-card--purple">
 
-                        <svg class="impact-card__lirio lirio lirio--branco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+                        <img src="img/imagem1.jpg" class="impact-card__lirio" alt="" aria-hidden="true">
 
                         <div class="impact-card__body">
                             <span class="impact-card__number">XX+</span>
@@ -221,7 +157,7 @@
 
                     <article class="impact-card impact-card--pink">
 
-                        <svg class="impact-card__lirio lirio lirio--rosa" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+                        <img src="img/imagem1.jpg" class="impact-card__lirio" alt="" aria-hidden="true">
 
                         <div class="impact-card__body">
                             <span class="impact-card__number">XX+</span>
@@ -234,7 +170,7 @@
 
                     <article class="impact-card impact-card--cream">
 
-                        <svg class="impact-card__lirio lirio lirio--traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+                        <img src="img/imagem3.jpg" class="impact-card__lirio" alt="" aria-hidden="true">
 
                         <div class="impact-card__body">
                             <span class="impact-card__number">XX+</span>
@@ -254,8 +190,8 @@
         <!-- PUBLICAÇÕES E RECITAIS -->
         <section class="literario">
 
-            <svg class="deco deco--lit-l lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-            <svg class="deco deco--lit-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+            <img src="img/imagem1.jpg" class="deco deco--lit-l" alt="" aria-hidden="true">
+            <img src="img/imagem1.jpg" class="deco deco--lit-r" alt="" aria-hidden="true">
 
             <div class="container">
 
@@ -283,7 +219,7 @@
                         </div>
 
                         <div class="papel" aria-hidden="true">
-                            <svg class="lirio lirio--traco" viewBox="0 0 120 200"><use href="#lirio-planta"/></svg>
+                            <img src="img/imagem1.jpg" alt="" aria-hidden="true">
                         </div>
 
                     </div>
@@ -326,8 +262,8 @@
         <!-- LIVROS, EVENTOS, EQUIPE E APOIO -->
         <section class="destaques" id="destaques">
 
-            <svg class="deco deco--des-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-            <svg class="deco deco--des-leaf leaf" viewBox="0 0 200 110" aria-hidden="true"><use href="#folhas"/></svg>
+            <img src="img/imagem1.jpg" class="deco deco--des-r" alt="" aria-hidden="true">
+            <img src="img/imagem3.jpg" class="deco deco--des-leaf" alt="" aria-hidden="true">
 
             <div class="container">
 
@@ -348,7 +284,7 @@
 
                     <article class="destaque-card" id="livros">
 
-                        <svg class="destaque-card__lirio lirio lirio--rosa-traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+                        <img src="img/imagem1.jpg" class="destaque-card__lirio" alt="" aria-hidden="true">
 
                         <div class="destaque-card__body">
                             <h3>Livros</h3>
@@ -361,7 +297,7 @@
 
                     <article class="destaque-card" id="eventos">
 
-                        <svg class="destaque-card__lirio lirio lirio--rosa-traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+                        <img src="img/imagem3.jpg" class="destaque-card__lirio" alt="" aria-hidden="true">
 
                         <div class="destaque-card__body">
                             <h3>Eventos e Saraus</h3>
@@ -374,7 +310,7 @@
 
                     <article class="destaque-card" id="equipe">
 
-                        <svg class="destaque-card__lirio lirio lirio--traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+                        <img src="img/imagem3.jpg" class="destaque-card__lirio" alt="" aria-hidden="true">
 
                         <div class="destaque-card__body">
                             <h3>Equipe</h3>
@@ -387,7 +323,7 @@
 
                     <article class="destaque-card" id="apoio">
 
-                        <svg class="destaque-card__lirio lirio lirio--traco" viewBox="0 0 120 200" aria-hidden="true"><use href="#lirio-planta"/></svg>
+                        <img src="img/imagem1.jpg" class="destaque-card__lirio" alt="" aria-hidden="true">
 
                         <div class="destaque-card__body">
                             <h3>Apoio</h3>
@@ -407,9 +343,9 @@
         <!-- PROJETO SOCIAL -->
         <section class="social" id="projeto-social">
 
-            <svg class="deco deco--soc-l lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-            <svg class="deco deco--soc-r lirio lirio--rosa" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
-            <svg class="deco deco--soc-leaf leaf" viewBox="0 0 200 110" aria-hidden="true"><use href="#folhas"/></svg>
+            <img src="img/imagem1.jpg" class="deco deco--soc-l" alt="" aria-hidden="true">
+            <img src="img/imagem1.jpg" class="deco deco--soc-r" alt="" aria-hidden="true">
+            <img src="img/imagem3.jpg" class="deco deco--soc-leaf" alt="" aria-hidden="true">
 
             <div class="container">
 
@@ -442,7 +378,7 @@
     <!-- RODAPÉ -->
     <footer class="footer" id="participar">
 
-        <svg class="deco deco--footer lirio lirio--branco" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+        <img src="img/imagem1.jpg" class="deco deco--footer" alt="" aria-hidden="true">
 
         <div class="container footer__content">
 
@@ -504,7 +440,7 @@
 
             <span class="footer__signature">
                 Feito com propósito e palavras.
-                <svg class="lirio lirio--rosa-traco" viewBox="0 0 200 200" aria-hidden="true"><use href="#lirio"/></svg>
+                <img src="img/imagem3.jpg" class="footer__signature-image" alt="" aria-hidden="true">
             </span>
 
         </div>
