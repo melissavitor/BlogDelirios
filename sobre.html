@@ -10,23 +10,19 @@
 
     <title>Sobre | Blog Dêlírios - Valéria Gomes</title>
 
-    <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/sobre.css">
-
 </head>
 
-<body>
+<body class="pagina-sobre">
 
     <!-- CABEÇALHO -->
     <header class="topbar">
-
         <div class="container topbar__content">
 
             <a class="brand" href="index.html">
@@ -34,7 +30,6 @@
                 <span class="brand__byline">POR VALÉRIA GOMES</span>
             </a>
 
-            <!-- MENU MOBILE -->
             <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
             <label for="menu-toggle" class="menu-button">
@@ -43,9 +38,7 @@
                 <span></span>
             </label>
 
-            <!-- NAVEGAÇÃO -->
             <nav class="navigation">
-
                 <a href="sobre.html">Sobre</a>
                 <a href="publicacoes.html">Publicações</a>
                 <a href="livros.html">Livros</a>
@@ -54,7 +47,6 @@
                 <a href="projeto-social.html">Projeto Social</a>
                 <a href="equipe.html">Equipe</a>
                 <a href="apoio.html" class="navigation__donate">Apoio</a>
-
             </nav>
 
             <a href="participar.html" class="button button--header">
@@ -62,75 +54,87 @@
             </a>
 
         </div>
-
     </header>
 
 
     <main>
 
-        <!-- APRESENTAÇÃO DE VALÉRIA GOMES -->
-        <section class="sobre-autora container" id="sobre">
+        <!-- APRESENTAÇÃO DA AUTORA -->
+        <section class="sobre-hero">
 
-            <div class="sobre-autora__imagem">
+            <!-- LÍRIO DECORATIVO SUPERIOR -->
+            <div class="sobre-flor sobre-flor--superior">
+                <img src="img/imagem3.jpg" alt="" aria-hidden="true">
+            </div>
 
-                <div class="sobre-autora__foto">
+            <div class="container sobre-hero__content">
 
-                    <span class="foto-placeholder">
-                        Espaço para a imagem de Valéria Gomes
+                <!-- IMAGEM DA AUTORA -->
+                <div class="sobre-autora__imagem">
+
+                    <div class="sobre-autora__foto">
+                        <span class="foto-placeholder">
+                            Espaço para a<br>
+                            imagem de Valéria<br>
+                            Gomes
+                        </span>
+                    </div>
+
+                    <div class="sobre-autora__assinatura">
+                        Valéria Gomes
+                    </div>
+
+                </div>
+
+
+                <!-- TEXTO DA AUTORA -->
+                <div class="sobre-autora__texto">
+
+                    <span class="sobre-tag">
+                        Por trás das palavras
                     </span>
 
-                </div>
+                    <h1>
+                        Minha história<br>
+                        também nasce da<br>
+                        <em>escrita.</em>
+                    </h1>
 
-                <div class="sobre-autora__flor">
-                    ✿
-                </div>
+                    <p>
+                        Sou Valéria Gomes e encontrei na literatura
+                        uma forma de expressar sentimentos, questionar
+                        o mundo e transformar experiências em palavras.
+                        Escrever, para mim, é também uma maneira de existir,
+                        resistir e ocupar espaços.
+                    </p>
 
-                <div class="sobre-autora__assinatura">
-                    Valéria Gomes
+                    <p>
+                        Minha escrita percorre a existência, a força
+                        feminina, os sentimentos, as inquietações e
+                        as tantas formas de ser mulher. Acredito no poder
+                        das palavras para provocar reflexões, despertar
+                        identificação e abrir caminhos para novas vozes.
+                    </p>
+
+                    <p>
+                        Criei este espaço para compartilhar o que escrevo,
+                        mas também para encontrar outras histórias.
+                        Quero que cada pessoa que chegue até aqui se sinta
+                        livre para ler, escrever, questionar e compartilhar
+                        aquilo que também carrega dentro de si.
+                    </p>
+
+                    <a href="index.html" class="button sobre-autora__botao">
+                        Voltar para a página inicial
+                    </a>
+
                 </div>
 
             </div>
 
-
-            <div class="sobre-autora__texto">
-
-                <span class="sobre-tag">
-                    Por trás das palavras
-                </span>
-
-                <h1>
-                    Minha história também
-                    nasce da <em>escrita.</em>
-                </h1>
-
-                <p>
-                    Sou Valéria Gomes e encontrei na literatura
-                    uma forma de expressar sentimentos, questionar
-                    o mundo e transformar experiências em palavras.
-                    Escrever, para mim, é também uma maneira de existir,
-                    resistir e ocupar espaços.
-                </p>
-
-                <p>
-                    Minha escrita percorre a existência, a força
-                    feminina, os sentimentos, as inquietações e
-                    as tantas formas de ser mulher. Acredito no poder
-                    das palavras para provocar reflexões, despertar
-                    identificação e abrir caminhos para novas vozes.
-                </p>
-
-                <p>
-                    Criei este espaço para compartilhar o que escrevo,
-                    mas também para encontrar outras histórias.
-                    Quero que cada pessoa que chegue até aqui se sinta
-                    livre para ler, escrever, questionar e compartilhar
-                    aquilo que também carrega dentro de si.
-                </p>
-
-                <a href="index.html" class="button sobre-autora__botao">
-                    Voltar para a página inicial
-                </a>
-
+            <!-- LÍRIO DECORATIVO INFERIOR -->
+            <div class="sobre-flor sobre-flor--inferior">
+                <img src="img/imagem1.jpg" alt="" aria-hidden="true">
             </div>
 
         </section>
@@ -155,7 +159,6 @@
                     <span class="essencia__detalhe">────────</span>
 
                 </div>
-
 
                 <div class="essencia__texto">
 
@@ -188,7 +191,7 @@
         </section>
 
 
-        <!-- CARROSSEL DE TRECHOS -->
+        <!-- CARROSSEL DE POESIAS -->
         <section class="poesias container">
 
             <div class="poesias__cabecalho">
@@ -215,8 +218,6 @@
 
                 <div class="poesias__trilho" id="poesias-trilho">
 
-
-                    <!-- TRECHO 1 -->
                     <article class="poesia-card poesia-card--papel">
 
                         <span class="poesia-card__aspas">“</span>
@@ -236,7 +237,6 @@
                     </article>
 
 
-                    <!-- TRECHO 2 -->
                     <article class="poesia-card poesia-card--rosa">
 
                         <span class="poesia-card__aspas">“</span>
@@ -256,7 +256,6 @@
                     </article>
 
 
-                    <!-- TRECHO 3 -->
                     <article class="poesia-card poesia-card--creme">
 
                         <span class="poesia-card__aspas">“</span>
@@ -276,7 +275,6 @@
                     </article>
 
 
-                    <!-- TRECHO 4 -->
                     <article class="poesia-card poesia-card--lilas">
 
                         <span class="poesia-card__aspas">“</span>
@@ -299,8 +297,6 @@
 
             </div>
 
-
-            <!-- INDICADORES DO CARROSSEL -->
             <div class="poesias__indicadores" id="poesias-indicadores"></div>
 
         </section>
@@ -324,7 +320,6 @@
 
                 </div>
 
-
                 <div class="proposito__texto">
 
                     <p>
@@ -344,7 +339,6 @@
 
                 </div>
 
-
                 <div class="proposito__bilhete">
 
                     <span>✿</span>
@@ -363,7 +357,6 @@
 
         </section>
 
-
     </main>
 
 
@@ -372,28 +365,20 @@
 
         <div class="container footer__content">
 
-            <!-- IDENTIDADE -->
             <div>
-
                 <a class="brand brand--footer" href="index.html">
-
                     <span class="brand__name">Blog Dêlírios</span>
-
                     <span class="brand__byline">POR VALÉRIA GOMES</span>
-
                 </a>
 
                 <p class="footer__phrase">
                     Literatura para pensar,
                     sentir e transbordar.
                 </p>
-
             </div>
 
 
-            <!-- LINKS -->
             <div class="footer__links">
-
                 <a href="index.html#publicacoes">Publicações</a>
                 <a href="index.html#livros">Livros</a>
                 <a href="index.html#eventos">Eventos</a>
@@ -401,25 +386,17 @@
                 <a href="equipe.html">Equipe</a>
                 <a href="apoio.html">Apoio</a>
                 <a href="depoimentos.html">Depoimentos</a>
-
             </div>
 
 
-            <!-- CONTATO -->
             <div class="footer__contact">
-
                 <span>Vamos conversar?</span>
-
-                <a href="participar.html">
-                    Entre em contato
-                </a>
-
+                <a href="participar.html">Entre em contato</a>
             </div>
 
         </div>
 
 
-        <!-- COPYRIGHT -->
         <div class="container footer__bottom">
 
             <span>
@@ -436,9 +413,7 @@
     </footer>
 
 
-    <!-- JAVASCRIPT DO CARROSSEL -->
     <script src="js/sobre.js"></script>
 
 </body>
-
 </html>

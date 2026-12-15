@@ -1,147 +1,207 @@
-
 /* =====================================================
-   BLOG DELÍRIOS - PÁGINA SOBRE
+   BLOG DÊLÍRIOS - PÁGINA SOBRE
+   Identidade visual alinhada à página inicial
    ===================================================== */
 
 
-/* 1. APRESENTAÇÃO DA AUTORA */
+/* =====================================================
+   1. APRESENTAÇÃO DA AUTORA
+   ===================================================== */
 
-.sobre-autora {
+.sobre-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 0 85px;
+    background:
+        radial-gradient(circle at 5% 85%, rgba(249, 211, 207, 0.75), transparent 280px),
+        linear-gradient(120deg, #FFF1EC 0%, #FCE3DF 100%);
+}
+
+.sobre-hero__content {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     align-items: center;
-    gap: 75px;
-    padding-top: 75px;
-    padding-bottom: 95px;
+    gap: 70px;
 }
 
 
-/* IMAGEM DA AUTORA */
+/* =====================================================
+   2. LÍRIOS DECORATIVOS
+   ===================================================== */
+
+.sobre-flor {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    background: transparent !important;
+    mix-blend-mode: multiply;
+}
+
+.sobre-flor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: 0.75;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse, #000 48%, rgba(0,0,0,.75) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse, #000 48%, rgba(0,0,0,.75) 68%, transparent 100%);
+}
+
+.sobre-flor--superior {
+    top: -35px;
+    left: -55px;
+    width: 205px;
+    height: 205px;
+    transform: rotate(-15deg);
+}
+
+.sobre-flor--inferior {
+    right: -65px;
+    bottom: -70px;
+    width: 235px;
+    height: 235px;
+    transform: rotate(18deg);
+    opacity: 0.75;
+}
+
+
+/* =====================================================
+   3. FOTO DA AUTORA
+   ===================================================== */
 
 .sobre-autora__imagem {
     position: relative;
-    min-height: 440px;
     display: flex;
+    min-height: 450px;
     align-items: center;
     justify-content: center;
 }
 
 .sobre-autora__foto {
     position: relative;
-    width: 82%;
-    min-height: 390px;
     display: flex;
+    width: 84%;
+    min-height: 390px;
     align-items: center;
     justify-content: center;
-    border: 9px solid var(--color-paper);
-    outline: 2px solid #d9a6ca;
-    outline-offset: 5px;
+    overflow: hidden;
+    border: 9px solid #fffaf7;
     border-radius: 48% 48% 12px 12px;
-    background:
-        linear-gradient(145deg, #e9c9df, #8d579e 65%, #512080);
-    box-shadow: var(--shadow-soft);
+    background: linear-gradient(145deg, #F9D3CF, #E9BFCB 58%, #B98AB5);
+    box-shadow: 0 18px 38px rgba(79, 42, 92, 0.16);
+}
+
+.sobre-autora__foto::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 48% 48% 8px 8px;
+    pointer-events: none;
 }
 
 .foto-placeholder {
-    max-width: 170px;
-    padding: 12px;
-    border: 1px dashed rgba(255,255,255,.7);
-    color: white;
-    font-family: var(--font-hand);
-    font-size: 19px;
+    max-width: 190px;
+    padding: 18px 22px;
+    border: 1px dashed rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    color: #fff;
+    font-family: var(--font-hand, "Patrick Hand", cursive);
+    font-size: 21px;
+    line-height: 1.5;
     text-align: center;
-}
-
-.sobre-autora__flor {
-    position: absolute;
-    top: 35px;
-    left: 8px;
-    color: #a64a72;
-    font-size: 105px;
-    transform: rotate(-15deg);
 }
 
 .sobre-autora__assinatura {
     position: absolute;
-    right: 0;
-    bottom: 35px;
-    padding: 13px 24px;
-    background: #f3c5df;
-    color: var(--color-purple);
-    font-family: var(--font-hand);
-    font-size: 27px;
-    transform: rotate(-7deg);
-    box-shadow: var(--shadow-soft);
+    right: 3%;
+    bottom: 17px;
+    padding: 13px 25px;
+    border: 1px solid rgba(107, 63, 116, 0.08);
+    border-radius: 3px;
+    background: #FFF8F0;
+    color: var(--color-purple-dark, #512080);
+    font-family: var(--font-hand, "Patrick Hand", cursive);
+    font-size: 26px;
+    box-shadow: 0 10px 22px rgba(79, 42, 92, 0.13);
+    transform: rotate(-5deg);
 }
 
 
-/* TEXTO DA AUTORA */
+/* =====================================================
+   4. TEXTO DA AUTORA
+   ===================================================== */
 
 .sobre-autora__texto {
-    max-width: 540px;
+    max-width: 590px;
 }
 
 .sobre-tag {
     display: inline-block;
-    padding: 5px 13px;
-    border: 1px solid #d9a6ca;
-    border-radius: var(--radius-pill);
-    background: var(--color-pink-soft);
-    color: var(--color-purple);
+    padding: 8px 16px;
+    border: 1px solid rgba(166, 74, 114, 0.22);
+    border-radius: 30px;
+    background: #F9DFE1;
+    color: var(--color-purple-dark, #512080);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: .12em;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
 }
 
 .sobre-autora__texto h1 {
     margin: 20px 0;
-    font-family: var(--font-display);
-    font-size: clamp(43px, 5vw, 65px);
+    color: var(--color-purple-dark, #512080);
+    font-family: var(--font-display, "DM Serif Display", serif);
+    font-size: clamp(43px, 5vw, 62px);
     font-weight: 400;
-    line-height: 1.05;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
 }
 
 .sobre-autora__texto h1 em {
-    color: var(--color-purple);
+    color: var(--color-pink, #A64A72);
+    font-style: italic;
 }
 
 .sobre-autora__texto p {
-    margin-bottom: 17px;
-    color: #655a5e;
+    margin-bottom: 16px;
+    color: var(--color-ink, #261D20);
     font-size: 14px;
-    line-height: 1.9;
+    line-height: 1.85;
 }
 
 .sobre-autora__botao {
-    margin-top: 15px;
+    margin-top: 12px;
 }
 
 
-/* 2. ESSÊNCIA DO PROJETO */
+/* =====================================================
+   5. ESSÊNCIA DO PROJETO
+   ===================================================== */
 
 .essencia {
     position: relative;
     overflow: hidden;
-    padding: 65px 0;
+    padding: 75px 0;
     background:
-        linear-gradient(
-            115deg,
-            #512080,
-            #71358c 65%,
-            #8a4b91
-        );
-    color: white;
+        radial-gradient(circle at 100% 100%, rgba(249, 211, 207, 0.16), transparent 300px),
+        linear-gradient(120deg, #4F2A5C, #6B3F74);
+    color: #fff;
 }
 
 .essencia::before {
     content: "✿";
     position: absolute;
     left: -25px;
-    bottom: -65px;
-    color: #f58bd0;
-    font-size: 190px;
-    opacity: .75;
+    bottom: -70px;
+    color: #F7B8DF;
+    font-size: 200px;
+    opacity: 0.16;
     transform: rotate(-20deg);
 }
 
@@ -155,43 +215,53 @@
 }
 
 .essencia .sobre-tag {
-    background: #f9e8f2;
-    border: 0;
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFF1EC;
 }
 
 .essencia__titulo h2 {
     max-width: 490px;
-    margin-top: 15px;
-    font-family: var(--font-display);
+    margin-top: 18px;
+    color: #fff;
+    font-family: var(--font-display, "DM Serif Display", serif);
     font-size: clamp(35px, 4vw, 48px);
     font-weight: 400;
     line-height: 1.1;
 }
 
 .essencia__titulo h2 em {
-    color: #f7b8df;
+    color: #F7B8DF;
 }
 
 .essencia__detalhe {
     display: block;
     margin-top: 20px;
-    color: #f7b8df;
+    color: #F7B8DF;
+    letter-spacing: 0.15em;
 }
 
 .essencia__texto {
     padding-left: 35px;
-    border-left: 2px solid rgba(255,255,255,.65);
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .essencia__texto p {
     margin-bottom: 15px;
-    color: #f5eaf4;
+    color: #F9E8F2;
     font-size: 14px;
     line-height: 1.9;
 }
 
+.essencia__texto p:last-child {
+    margin-bottom: 0;
+}
 
-/* 3. CARROSSEL DE POESIAS */
+
+/* =====================================================
+   6. CARROSSEL DE POESIAS
+   Mantém a estrutura e o funcionamento do JavaScript
+   ===================================================== */
 
 .poesias {
     padding-top: 75px;
@@ -199,36 +269,42 @@
 }
 
 .poesias__cabecalho {
-    margin-bottom: 35px;
+    max-width: 780px;
+    margin: 0 auto 38px;
     text-align: center;
 }
 
 .poesias__cabecalho h2 {
-    margin: 12px 0 5px;
-    font-family: var(--font-display);
+    margin: 14px 0 10px;
+    color: var(--color-purple-dark, #512080);
+    font-family: var(--font-display, "DM Serif Display", serif);
     font-size: clamp(34px, 4vw, 48px);
     font-weight: 400;
+    line-height: 1.15;
 }
 
 .poesias__cabecalho h2 em {
-    color: var(--color-purple);
+    color: var(--color-pink, #A64A72);
 }
 
 .poesias__cabecalho p {
-    color: #71636a;
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--color-muted, #655A65);
     font-size: 14px;
+    line-height: 1.8;
 }
 
 
-/* ÁREA VISÍVEL DO CARROSSEL */
+/* Área visível do carrossel */
 
 .poesias__carrossel {
     overflow: hidden;
-    padding: 12px 5px 25px;
+    padding: 20px 10px 30px;
 }
 
 
-/* TRILHO */
+/* Trilho */
 
 .poesias__trilho {
     display: flex;
@@ -238,36 +314,41 @@
 }
 
 
-/* CARTÕES */
+/* Cartões */
 
 .poesia-card {
     position: relative;
+    display: flex;
     flex: 0 0 calc((100% - 48px) / 3);
     min-height: 245px;
-    padding: 38px 25px 30px;
-    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 38px 25px 30px;
+    border: 1px solid rgba(107, 63, 116, 0.09);
+    border-radius: 4px;
     text-align: center;
-    box-shadow: 0 12px 25px rgba(45,25,40,.12);
-    transition: transform 250ms ease;
+    box-shadow: 0 12px 25px rgba(45, 25, 40, 0.12);
+    transition: transform 250ms ease, box-shadow 250ms ease;
 }
 
 .poesia-card:hover {
-    transform: translateY(-5px) rotate(0deg);
+    box-shadow: 0 18px 30px rgba(45, 25, 40, 0.16);
 }
+
+
+/* Variações de cores */
 
 .poesia-card--papel {
     background:
         repeating-linear-gradient(
             transparent 0,
             transparent 31px,
-            rgba(84,137,190,.25) 32px,
+            rgba(84, 137, 190, 0.13) 32px,
             transparent 33px
         ),
-        #f3e4cf;
-    transform: rotate(-2deg);
+        #FFF8F0;
+    transform: rotate(-1.5deg);
 }
 
 .poesia-card--rosa {
@@ -275,11 +356,11 @@
         repeating-linear-gradient(
             transparent 0,
             transparent 31px,
-            rgba(84,137,190,.22) 32px,
+            rgba(84, 137, 190, 0.13) 32px,
             transparent 33px
         ),
-        #f5d2e5;
-    transform: rotate(1.5deg);
+        #F9DFE1;
+    transform: rotate(1.2deg);
 }
 
 .poesia-card--creme {
@@ -287,10 +368,10 @@
         repeating-linear-gradient(
             transparent 0,
             transparent 31px,
-            rgba(84,137,190,.22) 32px,
+            rgba(84, 137, 190, 0.13) 32px,
             transparent 33px
         ),
-        #fff0dc;
+        #FCEBE7;
     transform: rotate(-1deg);
 }
 
@@ -299,45 +380,39 @@
         repeating-linear-gradient(
             transparent 0,
             transparent 31px,
-            rgba(84,137,190,.22) 32px,
+            rgba(84, 137, 190, 0.13) 32px,
             transparent 33px
         ),
-        #ead8f0;
-    transform: rotate(2deg);
+        #EDE2F0;
+    transform: rotate(1.5deg);
 }
 
 
-/* ASPAS */
+/* Elementos internos dos cartões */
 
 .poesia-card__aspas {
     position: absolute;
     top: 10px;
     left: 20px;
-    color: #813c96;
-    font-family: var(--font-display);
+    color: var(--color-purple, #64299A);
+    font-family: var(--font-display, "DM Serif Display", serif);
     font-size: 55px;
     line-height: 1;
 }
 
-
-/* TEXTO */
-
 .poesia-card p {
     max-width: 280px;
-    color: #512080;
-    font-family: var(--font-hand);
+    color: var(--color-purple-dark, #512080);
+    font-family: var(--font-hand, "Patrick Hand", cursive);
     font-size: clamp(22px, 2vw, 28px);
     line-height: 1.4;
 }
-
-
-/* DECORAÇÃO */
 
 .poesia-card__flor {
     position: absolute;
     bottom: 12px;
     left: 17px;
-    color: #a64a72;
+    color: var(--color-pink, #A64A72);
     font-size: 30px;
 }
 
@@ -345,14 +420,14 @@
     position: absolute;
     right: 17px;
     bottom: 17px;
-    color: #71358c;
-    font-family: var(--font-hand);
+    color: var(--color-purple, #64299A);
+    font-family: var(--font-hand, "Patrick Hand", cursive);
     font-size: 20px;
     transform: rotate(-5deg);
 }
 
 
-/* INDICADORES */
+/* Indicadores */
 
 .poesias__indicadores {
     display: flex;
@@ -362,102 +437,114 @@
 }
 
 .poesias__indicador {
-    width: 12px;
-    height: 12px;
-    padding: 0;
-    border: none;
+    display: block;
+    width: 10px;
+    height: 10px;
+    border: 0;
     border-radius: 50%;
-    background: #e9c9df;
-    cursor: pointer;
-    transition: background 200ms ease;
+    background: #E9C9DF;
+    transition: background 200ms ease, transform 200ms ease;
 }
 
 .poesias__indicador.ativo {
-    background: var(--color-purple);
+    background: var(--color-purple, #64299A);
+    transform: scale(1.2);
 }
 
 
-/* 4. PROPÓSITO DA ESCRITA */
+/* =====================================================
+   7. PROPÓSITO DA ESCRITA
+   ===================================================== */
 
 .proposito {
     position: relative;
     overflow: hidden;
-    padding: 65px 0;
-    background: #f5d9e9;
+    padding: 75px 0;
+    background:
+        radial-gradient(circle at 95% 20%, rgba(249, 211, 207, 0.8), transparent 270px),
+        linear-gradient(120deg, #FDEBE7, #FCE6E1);
 }
 
 .proposito__content {
     display: grid;
-    grid-template-columns: 1fr 1.1fr .75fr;
+    grid-template-columns: 1fr 1.1fr 0.75fr;
     align-items: center;
     gap: 35px;
 }
 
 .proposito__titulo h2 {
-    margin-top: 13px;
-    font-family: var(--font-display);
+    margin-top: 15px;
+    color: var(--color-purple-dark, #512080);
+    font-family: var(--font-display, "DM Serif Display", serif);
     font-size: clamp(30px, 3.5vw, 43px);
     font-weight: 400;
     line-height: 1.15;
 }
 
 .proposito__titulo h2 em {
-    color: var(--color-purple);
+    color: var(--color-pink, #A64A72);
 }
 
 .proposito__texto {
     padding-left: 30px;
-    border-left: 2px solid #a64a72;
+    border-left: 1px solid rgba(107, 63, 116, 0.35);
 }
 
 .proposito__texto p {
     margin-bottom: 12px;
-    color: #51434c;
+    color: var(--color-ink, #261D20);
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.85;
+}
+
+.proposito__texto p:last-child {
+    margin-bottom: 0;
 }
 
 
-/* BILHETE DECORATIVO */
+/* Bilhete */
 
 .proposito__bilhete {
-    min-height: 165px;
-    padding: 20px;
     display: flex;
+    min-height: 175px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #fff0dc;
-    box-shadow: var(--shadow-soft);
-    transform: rotate(-4deg);
+    padding: 22px;
+    border: 1px solid rgba(107, 63, 116, 0.08);
+    background: #FFF8F0;
+    box-shadow: 0 12px 25px rgba(79, 42, 92, 0.12);
+    transform: rotate(-2deg);
 }
 
 .proposito__bilhete span {
-    color: #a64a72;
+    color: var(--color-pink, #A64A72);
     font-size: 25px;
 }
 
 .proposito__bilhete p {
-    color: var(--color-purple);
-    font-family: var(--font-hand);
+    color: var(--color-purple-dark, #512080);
+    font-family: var(--font-hand, "Patrick Hand", cursive);
     font-size: 20px;
-    line-height: 1.35;
+    line-height: 1.4;
     text-align: center;
 }
 
 .proposito__bilhete strong {
     align-self: flex-end;
-    color: #a64a72;
+    color: var(--color-pink, #A64A72);
     font-size: 22px;
 }
 
 
-/* 5. RESPONSIVIDADE */
+/* =====================================================
+   8. RESPONSIVIDADE
+   ===================================================== */
 
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
 
-    .sobre-autora {
-        gap: 35px;
+    .sobre-hero__content {
+        gap: 40px;
     }
 
     .proposito__content {
@@ -466,22 +553,47 @@
 
     .proposito__bilhete {
         grid-column: 1 / -1;
-        max-width: 280px;
+        width: min(100%, 340px);
         justify-self: center;
     }
 
 }
 
 
-/* TABLETS E CELULARES */
+@media (max-width: 900px) {
+
+    .sobre-hero__content {
+        gap: 30px;
+    }
+
+    .sobre-autora__imagem {
+        min-height: 380px;
+    }
+
+    .sobre-autora__foto {
+        min-height: 340px;
+    }
+
+    .essencia__content {
+        gap: 35px;
+    }
+
+    .poesia-card {
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+}
+
 
 @media (max-width: 760px) {
 
-    .sobre-autora {
+    .sobre-hero {
+        padding: 50px 0 65px;
+    }
+
+    .sobre-hero__content {
         grid-template-columns: 1fr;
         gap: 35px;
-        padding-top: 45px;
-        padding-bottom: 65px;
     }
 
     .sobre-autora__imagem {
@@ -490,24 +602,49 @@
 
     .sobre-autora__foto {
         width: 78%;
-        min-height: 300px;
+        min-height: 310px;
     }
 
     .sobre-autora__texto {
         max-width: 100%;
     }
 
+    .sobre-autora__texto h1 {
+        font-size: clamp(40px, 8vw, 52px);
+    }
+
+    .sobre-flor--superior {
+        width: 125px;
+        height: 125px;
+        opacity: 0.55;
+    }
+
+    .sobre-flor--inferior {
+        width: 140px;
+        height: 140px;
+        opacity: 0.5;
+    }
+
+    .essencia {
+        padding: 58px 0;
+    }
+
     .essencia__content {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 28px;
     }
 
     .essencia__texto {
-        padding-left: 20px;
+        padding-left: 22px;
     }
 
-    .poesia-card {
-        flex-basis: calc((100% - 24px) / 2);
+    .poesias {
+        padding-top: 58px;
+        padding-bottom: 65px;
+    }
+
+    .proposito {
+        padding: 58px 0;
     }
 
     .proposito__content {
@@ -516,19 +653,22 @@
     }
 
     .proposito__texto {
-        padding-left: 20px;
+        padding-left: 22px;
     }
 
     .proposito__bilhete {
         grid-column: auto;
+        justify-self: center;
     }
 
 }
 
 
-/* TELAS PEQUENAS */
-
 @media (max-width: 480px) {
+
+    .sobre-hero {
+        padding-top: 38px;
+    }
 
     .sobre-autora__imagem {
         min-height: 290px;
@@ -538,25 +678,26 @@
         min-height: 260px;
     }
 
-    .sobre-autora__flor {
-        font-size: 75px;
-    }
-
     .sobre-autora__assinatura {
+        right: 0;
+        bottom: 8px;
         font-size: 22px;
     }
 
     .sobre-autora__texto h1 {
-        font-size: 43px;
+        font-size: 40px;
     }
 
-    .essencia {
-        padding: 50px 0;
+    .sobre-autora__texto p {
+        font-size: 13px;
     }
 
-    .poesias {
-        padding-top: 55px;
-        padding-bottom: 60px;
+    .essencia__titulo h2 {
+        font-size: 36px;
+    }
+
+    .poesias__cabecalho h2 {
+        font-size: 34px;
     }
 
     .poesia-card {
@@ -568,8 +709,8 @@
         font-size: 26px;
     }
 
-    .proposito {
-        padding: 50px 0;
+    .proposito__titulo h2 {
+        font-size: 34px;
     }
 
 }

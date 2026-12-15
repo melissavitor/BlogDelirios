@@ -1,11 +1,39 @@
 
-/* ========================================
+/* =========================================
    PÁGINA APOIO - BLOG DÊLÍRIOS
-======================================== */
+   Identidade visual baseada em Depoimentos
+========================================= */
+
+:root {
+    --apoio-fundo: var(--color-background);
+    --apoio-fundo-claro: var(--color-paper);
+    --apoio-card: var(--color-paper);
+    --apoio-roxo: var(--color-purple);
+    --apoio-roxo-escuro: var(--color-purple-dark);
+    --apoio-texto: var(--color-ink);
+    --apoio-terracota: var(--color-pink);
+    --apoio-borda: var(--color-line);
+    --apoio-texto-suave: var(--color-muted);
+}
+
+/* =========================================
+   APRESENTAÇÃO
+========================================= */
 
 .apoio-hero {
-    padding: 100px 0;
-    background: #f5f1ec;
+    padding: 65px 0 75px;
+    background:
+        radial-gradient(
+            circle at 8% 45%,
+            rgba(244, 170, 169, 0.20),
+            transparent 35%
+        ),
+        linear-gradient(
+            110deg,
+            #fbe3e1 0%,
+            #fce9e6 55%,
+            #fcece8 100%
+        );
     overflow: hidden;
 }
 
@@ -13,57 +41,62 @@
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
     align-items: center;
-    gap: 70px;
+    gap: 65px;
 }
 
 .apoio-kicker {
     display: inline-block;
-    color: #9d3548;
+    color: var(--apoio-terracota);
+    font-family: "DM Sans", sans-serif;
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .apoio-hero h1 {
     font-family: "DM Serif Display", serif;
-    font-size: clamp(2.8rem, 5vw, 4.8rem);
-    line-height: 1.08;
-    color: #291b35;
-    max-width: 650px;
-    margin-bottom: 25px;
+    font-size: clamp(3rem, 5.2vw, 4.4rem);
+    line-height: 1.05;
+    color: var(--apoio-roxo-escuro);
+    max-width: 700px;
+    margin-bottom: 22px;
+    font-weight: 400;
 }
 
 .apoio-hero h1 em {
-    color: #a43b50;
+    display: block;
+    color: var(--apoio-terracota);
     font-weight: 400;
 }
 
 .apoio-hero__texto p {
-    color: #554c52;
-    font-size: 1.05rem;
+    color: #55465c;
+    font-size: 1rem;
     line-height: 1.8;
-    max-width: 590px;
-    margin-bottom: 30px;
+    max-width: 610px;
+    margin-bottom: 28px;
 }
 
 .apoio-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 15px 28px;
-    background: #96364b;
+    padding: 15px 29px;
+    background: var(--apoio-roxo-escuro);
     color: #fff;
     text-decoration: none;
-    border-radius: 3px;
+    border-radius: 30px;
     font-weight: 700;
     transition: 0.3s ease;
 }
 
 .apoio-button:hover {
-    background: #70283b;
+    background: var(--apoio-terracota);
     transform: translateY(-3px);
 }
+
+/* ILUSTRAÇÃO */
 
 .apoio-hero__decoracao {
     min-height: 350px;
@@ -71,40 +104,39 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #e9dce0;
-    border-radius: 48% 48% 4px 4px;
+    background: #f3dfe7;
+    border-radius: 48% 48% 5px 5px;
     padding: 40px;
     position: relative;
 }
 
 .apoio-flor {
-    color: #96364b;
-    font-size: 10rem;
+    color: var(--apoio-terracota);
+    font-size: 9rem;
     line-height: 1;
 }
 
 .apoio-frase {
     font-family: "Patrick Hand", cursive;
-    color: #513246;
+    color: var(--apoio-roxo-escuro);
     font-size: 1.5rem;
     text-align: center;
     max-width: 250px;
     margin-top: 15px;
 }
 
-
-/* ========================================
+/* =========================================
    POR QUE APOIAR
-======================================== */
+========================================= */
 
 .apoio-motivos {
-    padding: 100px 0;
-    background: #fff;
+    padding: 75px 0 85px;
+    background: var(--apoio-fundo);
 }
 
 .apoio-titulo {
-    max-width: 720px;
-    margin: 0 auto 55px;
+    max-width: 760px;
+    margin: 0 auto 48px;
     text-align: center;
 }
 
@@ -112,70 +144,76 @@
 .apoio-financeiro h2,
 .apoio-outras h2 {
     font-family: "DM Serif Display", serif;
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-size: clamp(2.3rem, 4vw, 3.4rem);
     line-height: 1.15;
-    color: #291b35;
-    margin-bottom: 20px;
+    color: var(--apoio-roxo-escuro);
+    font-weight: 400;
+    margin-bottom: 18px;
 }
 
 .apoio-titulo p {
-    color: #665d62;
+    color: var(--apoio-texto-suave);
     line-height: 1.8;
     font-size: 1rem;
 }
 
+/* CARDS */
+
 .apoio-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 22px;
 }
 
 .apoio-card {
-    padding: 35px 28px;
-    background: #f7f3ef;
-    border-bottom: 3px solid #a43b50;
-    transition: 0.3s ease;
+    padding: 32px 28px;
+    background: var(--apoio-card);
+    border: 1px solid var(--apoio-borda);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(91, 43, 75, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .apoio-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(91, 43, 75, 0.10);
 }
 
 .apoio-card__icone {
     display: block;
-    color: #a43b50;
-    font-size: 2.5rem;
-    margin-bottom: 20px;
+    color: var(--apoio-amarelo);
+    font-size: 2.6rem;
+    margin-bottom: 18px;
 }
 
 .apoio-card h3 {
     font-family: "DM Serif Display", serif;
-    font-size: 1.5rem;
-    color: #35243a;
+    font-size: 1.6rem;
+    color: var(--apoio-roxo-escuro);
+    font-weight: 400;
     margin-bottom: 12px;
 }
 
 .apoio-card p {
-    color: #665d62;
+    color: var(--apoio-texto-suave);
     font-size: 0.95rem;
     line-height: 1.8;
 }
 
-
-/* ========================================
+/* =========================================
    APOIO FINANCEIRO
-======================================== */
+========================================= */
 
 .apoio-financeiro {
-    padding: 100px 0;
-    background: #f2e9e8;
+    padding: 85px 0;
+    background: #f8dfdc;
 }
 
 .apoio-financeiro__content {
     display: grid;
     grid-template-columns: 1fr 0.9fr;
     align-items: center;
-    gap: 70px;
+    gap: 65px;
 }
 
 .apoio-financeiro__texto h2 {
@@ -183,34 +221,38 @@
 }
 
 .apoio-financeiro__texto p {
-    color: #5e5358;
+    color: #55465c;
     font-size: 1rem;
     line-height: 1.9;
     margin-bottom: 18px;
 }
 
+/* CARTÃO PIX */
+
 .apoio-pix {
-    background: #fff;
-    padding: 40px;
+    background: var(--apoio-card);
+    padding: 35px;
     text-align: center;
-    box-shadow: 0 12px 35px rgba(45, 25, 38, 0.08);
-    border-radius: 5px;
+    box-shadow: 0 12px 35px rgba(45, 25, 38, 0.07);
+    border: 1px solid var(--apoio-borda);
+    border-radius: 20px;
 }
 
 .apoio-pix__simbolo {
-    color: #a43b50;
+    color: var(--apoio-amarelo);
     font-size: 2.8rem;
 }
 
 .apoio-pix__cabecalho h3 {
     font-family: "DM Serif Display", serif;
-    color: #291b35;
+    color: var(--apoio-roxo-escuro);
     font-size: 2rem;
+    font-weight: 400;
     margin: 10px 0;
 }
 
 .apoio-pix__cabecalho p {
-    color: #6b6065;
+    color: var(--apoio-texto-suave);
     line-height: 1.7;
     font-size: 0.95rem;
     margin-bottom: 25px;
@@ -225,14 +267,15 @@
 .apoio-pix__qr-placeholder {
     width: 190px;
     height: 190px;
-    border: 2px dashed #c7a7ae;
-    background: #faf7f5;
+    border: 2px dashed var(--apoio-borda);
+    border-radius: 12px;
+    background: #fcece8;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    color: #96364b;
+    color: var(--apoio-roxo);
 }
 
 .apoio-pix__qr-placeholder span {
@@ -243,18 +286,19 @@
 
 .apoio-pix__qr-placeholder small {
     font-size: 0.75rem;
-    color: #766970;
+    color: var(--apoio-texto-suave);
     max-width: 130px;
 }
 
 .apoio-pix__dados {
     padding: 20px;
-    background: #f7f3ef;
+    background: #fcece8;
+    border-radius: 12px;
 }
 
 .apoio-pix__label {
     display: block;
-    color: #96364b;
+    color: var(--apoio-terracota);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -262,7 +306,7 @@
 }
 
 .apoio-pix__chave {
-    color: #35243a;
+    color: var(--apoio-roxo-escuro);
     font-size: 1rem;
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -270,25 +314,30 @@
 }
 
 .apoio-pix__titular {
-    color: #71666b;
+    color: var(--apoio-texto-suave);
     font-size: 0.8rem;
 }
 
 .apoio-pix__mensagem {
     font-family: "Patrick Hand", cursive;
     font-size: 1.2rem;
-    color: #96364b;
+    color: var(--apoio-terracota);
     margin-top: 25px;
 }
 
-
-/* ========================================
+/* =========================================
    OUTRAS FORMAS DE APOIO
-======================================== */
+========================================= */
 
 .apoio-outras {
-    padding: 100px 0;
-    background: #302039;
+    padding: 75px 0;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.3),
+            transparent 65%
+        ),
+        #fce9e6;
     text-align: center;
 }
 
@@ -298,35 +347,34 @@
 }
 
 .apoio-outras .apoio-kicker {
-    color: #e6a8ad;
+    color: var(--apoio-terracota);
 }
 
 .apoio-outras h2 {
-    color: #fff;
+    color: var(--apoio-roxo-escuro);
 }
 
 .apoio-outras p {
-    color: #e1d6dc;
+    color: var(--apoio-texto-suave);
     line-height: 1.9;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .apoio-button--claro {
-    background: #f2e9e8;
-    color: #302039;
+    background: var(--apoio-roxo-escuro);
+    color: #fff;
 }
 
 .apoio-button--claro:hover {
-    background: #fff;
-    color: #302039;
+    background: var(--apoio-terracota);
+    color: #fff;
 }
 
-
-/* ========================================
+/* =========================================
    RESPONSIVIDADE
-======================================== */
+========================================= */
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
 
     .apoio-hero__content,
     .apoio-financeiro__content {
@@ -335,11 +383,14 @@
     }
 
     .apoio-hero {
-        padding: 70px 0;
+        padding: 55px 0;
     }
 
     .apoio-hero__decoracao {
         min-height: 280px;
+        max-width: 500px;
+        width: 100%;
+        margin: 0 auto;
     }
 
     .apoio-cards {
@@ -349,12 +400,11 @@
     .apoio-motivos,
     .apoio-financeiro,
     .apoio-outras {
-        padding: 70px 0;
+        padding: 60px 0;
     }
-
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
 
     .apoio-hero h1 {
         font-size: 2.8rem;
@@ -377,4 +427,13 @@
         font-size: 7rem;
     }
 
+    .apoio-titulo h2,
+    .apoio-financeiro h2,
+    .apoio-outras h2 {
+        font-size: 2.3rem;
+    }
+
+    .apoio-card {
+        padding: 27px 23px;
+    }
 }
